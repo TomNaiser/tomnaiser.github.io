@@ -1,0 +1,37 @@
+---
+const { lang } = Astro.props;
+const t = (de, en) => lang === 'de' ? de : en;
+---
+<section class="section two-column photospaceviewer" id="photospaceviewer" aria-labelledby="photospaceviewer-title">
+  <div>
+    <span class="eyebrow">{t('FOTOS & LOKALE KI', 'PHOTOS & LOCAL AI')}</span>
+    <h2 id="photospaceviewer-title">PhotoSpaceViewer</h2>
+    <p>{t('Meine Fotosammlung als erkundbare Karte: PhotoSpaceViewer ist mein freier KI-Fotobetrachter für Windows. Ähnliche Motive liegen auf einer zoombaren Karte nebeneinander. So lässt sich eine Sammlung visuell erkunden und ein passendes Bild wiederfinden.', 'My photo collection as an explorable map: PhotoSpaceViewer is my free, open-source AI photo viewer for Windows. Similar subjects appear next to each other on a zoomable map, making it easier to explore a collection and rediscover a photograph.')}</p>
+    <p>{t('Bildanalyse und Suche laufen auf dem eigenen Rechner; die Originalfotos bleiben unverändert. Die Anwendung ist eine frühe Version und wird weiterentwickelt.', 'Image analysis and search run on your own computer; original photographs remain unchanged. The application is an early version under active development.')}</p>
+    <div class="button-row">
+      <a class="button primary" href="https://github.com/TomNaiser/PhotoSpaceViewer" target="_blank" rel="noopener noreferrer">{t('PhotoSpaceViewer auf GitHub', 'PhotoSpaceViewer on GitHub')}</a>
+      <a class="text-link" href={lang === 'de' ? 'https://github.com/TomNaiser/PhotoSpaceViewer/blob/main/README.de.md' : 'https://github.com/TomNaiser/PhotoSpaceViewer#install-and-start'} target="_blank" rel="noopener noreferrer">{t('Installation & Handbuch', 'Installation & user manual')}</a>
+    </div>
+  </div>
+  <div class="spec-list">
+    <div>
+      <h3>{t('Bilder im Zusammenhang sehen', 'See images in context')}</h3>
+      <p>{t('Zwischen Bildraster, freier Ähnlichkeitskarte und Ordnerstruktur wechseln und bis zum einzelnen Foto hineinzoomen.', 'Switch between an image grid, a free similarity map and a folder view, and zoom down to individual photographs.')}</p>
+    </div>
+    <div>
+      <h3>{t('Mit Bild oder Worten suchen', 'Search with an image or words')}</h3>
+      <p>{t('Visuell ähnliche Bilder zu einem Beispiel finden oder die optionale Textsuche nutzen – etwa mit „Hund im Schnee“, auf Deutsch oder Englisch.', 'Find visually similar images from an example, or use optional text search with phrases such as “dog in the snow”, in English or German.')}</p>
+    </div>
+    <div>
+      <h3>{t('Die eigene Sammlung erschließen', 'Explore your collection')}</h3>
+      <p>{t('Mehrere Fotoordner einbinden, Projekte speichern und Aufnahmen nach Zeitraum filtern. EXIF-Daten lassen sich direkt nachsehen.', 'Add multiple photo folders, save projects and filter photographs by capture date. Inspect EXIF metadata directly in the application.')}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .photospaceviewer > div > p,
+  .photospaceviewer .spec-list p {
+    font-size: 1rem;
+  }
+</style>
