@@ -4,6 +4,8 @@
 
 PanoBoard drives both motors of the panorama head and triggers the camera. The Arduino Nano R4 reads the pan and tilt encoders and controls camera position. A BlueSMiRF Gold Bluetooth module connects the controller to the Android or Windows application.
 
+[Open the PanoBoard V6 KiCad project on GitHub ↗](https://github.com/TomNaiser/PanoBoard/tree/master/Panoboard6KiCAD)
+
 ## V6 schematic and PCB layout
 
 The original V4 was designed for the classic Arduino Nano with an ATmega328P. An existing V4 board was modified to work with the Nano R4. **V5 was skipped.** The V6 schematic and PCB layout incorporate the changes directly.
