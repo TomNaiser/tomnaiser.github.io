@@ -1,6 +1,6 @@
-## Light close to home
+## Morning light and aurora
 
-Some subjects are close at hand. Morning light changes a familiar garden, while an evening look at the sky can reveal something unexpected.
+Two photographs show the silhouette of trees against low morning sunlight and the night sky during an aurora.
 
 <figure><img src="/images/articles/landscapes/00.webp" alt="Morning sunlight shining between trees" loading="lazy"/><figcaption>Morning light.</figcaption></figure>
 <figure><img src="/images/articles/landscapes/01.webp" alt="Aurora above a tree near Germering" loading="lazy"/><figcaption>Aurora borealis near Germering, 19 January 2026.</figcaption></figure>
@@ -25,4 +25,4 @@ In Petra, Jordan, layered rock meets façades carved into the stone. These photo
 <figure><img src="/images/articles/landscapes/07.webp" alt="View across the Intrepid Museum towards Manhattan’s west side" loading="lazy"/><figcaption>View from the Intrepid Sea, Air and Space Museum towards Manhattan’s west side.</figcaption></figure>
 <figure><img src="/images/articles/landscapes/08.webp" alt="Queensboro Bridge crossing New York’s East River" loading="lazy"/><figcaption>Queensboro Bridge, Manhattan’s east side.</figcaption></figure>
 
-Click any image to open a larger view. Find more landscapes with interactive zoom in the [panorama gallery](../../panoramas/).
+The [panorama gallery](../../panoramas/) features additional landscapes with interactive zoom.

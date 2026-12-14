@@ -1,12 +1,12 @@
-## Vom Bausatz zum Werkzeug in der Werkstatt
+## Additive Fertigung für den Panoramakopf
 
-2010 habe ich meinen ersten 3D-Drucker gekauft: einen **MakerBot Thing-O-Matic** als Bausatz. Eigene Teile am Rechner zeichnen und anschließend in der Hand halten – genau das wollte ich ausprobieren. Für meinen Panoramakopf konnte ich ihn gleich gebrauchen: für Klemmblöcke, Winkel und Gehäuse, die zu meinem Aufbau passen.
+Klemmblöcke, Winkel und Gehäuse verbinden die mechanischen und elektronischen Komponenten des Panoramakopfs. Der 3D-Druck ermöglicht es, die Bauteile an die Rohrdurchmesser, die Befestigungspunkte und den verfügbaren Bauraum anzupassen.
 
-## MakerBot Thing-O-Matic: mein Einstieg 2010
+## MakerBot Thing-O-Matic von 2010
 
-Den Thing-O-Matic musste ich vor dem ersten Druck selbst zusammenbauen. Heute drucke ich nicht mehr mit ihm: Der Thing-O-Matic ist inzwischen in mein **3D-Drucker-Museum** gewandert.
+Die ersten Bauteile entstanden auf einem **MakerBot Thing-O-Matic**. Der 2010 als Bausatz gelieferte Drucker besitzt einen offenen Holzrahmen. Mechanik und Elektronik sind von außen zugänglich.
 
-<figure><img src="/images/articles/printing/thing-o-matic-workbench.webp" alt="MakerBot Thing-O-Matic mit Holzrahmen, Filamentrolle und sichtbarer Mechanik auf der Werkbank" loading="lazy"/><figcaption>Mein erster 3D-Drucker: der MakerBot Thing-O-Matic von 2010. Heute steht er in meinem 3D-Drucker-Museum.</figcaption></figure>
+<figure><img src="/images/articles/printing/thing-o-matic-workbench.webp" alt="MakerBot Thing-O-Matic mit Holzrahmen, Filamentrolle und sichtbarer Mechanik auf der Werkbank" loading="lazy"/><figcaption>MakerBot Thing-O-Matic von 2010, heute außer Betrieb.</figcaption></figure>
 
 <figure><img src="/images/articles/printing/thing-o-matic-detail.webp" alt="Vorderansicht des Thing-O-Matic mit Druckkopf, Bauplattform und Elektronik" loading="lazy"/><figcaption>Ein Blick in den offenen Aufbau: Druckkopf, Bauplattform und die gut zugängliche Mechanik.</figcaption></figure>
 
@@ -14,20 +14,20 @@ Wer sich für diese frühe Druckergeneration interessiert, findet die damalige B
 
 ## Vom Ultimaker 2 zum Prusa i3 MK3
 
-Nach dem Thing-O-Matic kam ein **Ultimaker 2**. Mit ihm musste ich weniger an den Druckparametern tüfteln und konnte mich mehr um die Teile kümmern, die ich drucken wollte.
+Mit dem **Ultimaker 2** nahm der Aufwand für die Abstimmung der Druckparameter ab.
 
-Inzwischen drucke ich auf einem **Prusa i3 MK3**. Seine Motortreiber sind leiser. Viele seiner eigenen Kunststoffteile kann er selbst drucken, zum Beispiel als Ersatz oder in einer geänderten Form.
+Heute kommt ein **Prusa i3 MK3** zum Einsatz. Die Motortreiber arbeiten leiser. Zahlreiche Kunststoffteile des Druckers lassen sich auf dem Gerät selbst nachfertigen oder konstruktiv verändern.
 
 ## Druckteile für den Panoramakopf
 
-Die schwarzen Kunststoffteile meines frühen Panoramakopfs entstanden aus ABS auf dem Thing-O-Matic. Dazu gehörten Winkel, Endstücke, das Elektronikgehäuse und der Stativadapter. Mit ihnen sind die Aluminiumrohre, Getriebe und das Gehäuse am Kopf befestigt.
+Die schwarzen ABS-Bauteile des frühen Panoramakopfs stammen vom Thing-O-Matic. Dazu gehören die Winkel und Endstücke der Aluminiumrohre, das Elektronikgehäuse und der Stativadapter.
 
-Bei einer Halterung müssen Rohrdurchmesser, Schrauben und der Platz am Kopf zusammenpassen. Wenn ich das Teil selbst zeichne, kann ich genau darauf eingehen. Ob es auch stabil genug ist, hängt unter anderem von der Wandstärke, der Druckrichtung und den Schraubverbindungen ab.
+Die Belastbarkeit einer Halterung hängt unter anderem von Wandstärke, Druckrichtung und Ausführung der Schraubverbindungen ab.
 
-Die [Mechanikseite zeigt die Druckteile im gesamten Panoramakopf](../mechanik/#gedruckte-teile-im-aufbau), dazu Konstruktionsbilder, Abmessungen und Stückliste. Den Einbau der Platine und der Anschlüsse beschreibe ich unter [Elektronik & PanoBoard](../elektronik/).
+Die [Mechanikdokumentation](../mechanik/#gedruckte-teile-im-aufbau) enthält Konstruktionsansichten, Abmessungen und Stückliste. Der Einbau der Platine ist unter [Elektronik & PanoBoard](../elektronik/) beschrieben.
 
-## Von der Idee zum passenden Teil
+## Konstruktion und Passprobe
 
-Beim Konstruieren geht es nicht nur um die äußere Form. Die Halterung muss am Kopf Platz finden, die Last tragen und die Schrauben müssen erreichbar bleiben. Im Slicer lege ich anschließend fest, wie das Teil gedruckt wird.
+Bereits beim Entwurf sind die Lastverteilung und der Zugang zu den Befestigungsschrauben zu berücksichtigen. Im Slicer werden anschließend Bauteilorientierung und Druckparameter festgelegt.
 
-Am [Panoramakopf](../panoramasystem/) zeigt sich, ob das Teil passt. Falls nötig, lässt sich die Zeichnung ändern und eine neue Version drucken.
+Die Passprobe am [Panoramakopf](../panoramasystem/) zeigt, ob die Halterung über den gesamten Bewegungsbereich ausreichend Freiraum lässt.

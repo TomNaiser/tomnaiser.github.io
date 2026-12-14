@@ -1,6 +1,6 @@
-## Mechanik: leicht, stabil und einstellbar
+## Konstruktion und Kamerabefestigung
 
-Ein langes Teleobjektiv macht kleine Positionierfehler und Schwingungen sichtbar. Der Kamerakopf muss deshalb nicht nur schwenken und neigen: Er soll die Kamera tragen, reproduzierbar positionieren und vor jeder Auslösung zur Ruhe kommen. Auf den meisten Fotos sitzt noch die **Sony A7R II** am Kopf. Inzwischen fotografiere ich mit der **Sony A7R V**.
+Lange Brennweiten machen bereits geringe Schwingungen und Positionierfehler sichtbar. Der Panoramakopf muss die Kamera reproduzierbar ausrichten und vor jeder Auslösung zur Ruhe kommen. Die Abbildungen zeigen überwiegend die **Sony A7R II**. Im aktuellen Aufbau kommt die **Sony A7R V** zum Einsatz.
 
 <figure><img src="/images/articles/hardware/00.webp" alt="Motorisierter Panoramakopf mit Kamera und Teleobjektiv auf einem Stativ im Gelände" loading="lazy"/><figcaption>Der Kamerakopf im fotografischen Einsatz. Kamera und Objektiv sitzen auf der verstellbaren Aufnahme.</figcaption></figure>
 
@@ -12,7 +12,9 @@ Die Konstruktion folgt dem mechanischen Grundgedanken von Phil Warners PanoDuino
 
 <figure><img src="/images/articles/hardware/05.webp" alt="Beschriftete Konstruktionsansicht mit Aluminiumrohren, Getrieben, Winkelgeber und Controllergehäuse" loading="lazy"/><figcaption>Beschriftete Konstruktionsansicht: Kameraplatte, Rohrrahmen, Servo-Getriebe, Winkelgeber, Libelle, Controller und Stativadapter.</figcaption></figure>
 
-## Zwei Achsen und echte Positionsrückmeldung
+## Schwenk- und Neigeachse mit Positionsrückmeldung
+
+<div data-panorama-model></div>
 
 Für Pan und Tilt kommen zwei HiTec HS-785HB mit jeweils einem ServoCity Top-Mount Servo Gearbox mit **5:1-Untersetzung** zum Einsatz. Die Servomotoren sind modifiziert: Ihre interne Positionsregelung ist abgetrennt. Stattdessen treiben externe H-Brücken die Motoren an. Ein PID-Regler in der Arduino-Firmware verwendet die Messwerte der **absoluten Winkelgeber (Encoder)**, um die Achsen auf ihre Sollposition zu bringen.
 
@@ -20,11 +22,11 @@ An beiden Achsen sitzt je ein **AS5048B mit 14 Bit Winkelauflösung**. Die Geber
 
 <figure><img src="/images/articles/hardware/06.webp" alt="Rückansicht der Konstruktion mit Einstellschlitten und Kameraausrichtung" loading="lazy"/><figcaption>Rückansicht mit verstellbarem Makroschlitten und Block zur Kameraausrichtung.</figcaption></figure>
 
-Bei jeder Auslösung werden die gemessenen Schwenk- und Neigewinkel gespeichert. Diese Positionsdaten können als **Papywizard-XML** an PTGui weitergegeben werden. Damit verbinden die Geber die präzise Bewegung mit dem späteren Stitching. Sie bestätigen jedoch keine gespeicherte oder scharfe Bilddatei; das wird im fotografischen Workflow geprüft.
+Bei jeder Auslösung protokolliert die Steuerung die gemessenen Schwenk- und Neigewinkel. Wenn sich die Serie nicht mit „Align to Grid“ anordnen lässt, können diese Daten als **Papywizard-XML** in PTGui importiert werden. Vollständigkeit und Schärfe der Aufnahmen sind anhand der Bilddateien zu prüfen.
 
 ## Bauteile und Abmessungen
 
-Die ursprüngliche Stückliste beschreibt den abgebildeten mechanischen Aufbau. Der darin genannte Mega-Controller gehört zu einer älteren Elektronikgeneration. Den heutigen **Arduino Nano R4** und die notwendigen Änderungen am PanoBoard beschreibe ich auf der [Elektronikseite](../elektronik/).
+Die ursprüngliche Stückliste beschreibt den abgebildeten mechanischen Aufbau. Der darin genannte Mega-Controller gehört zu einer älteren Elektronikgeneration. Die [Elektronikseite](../elektronik/) dokumentiert den getesteten Umbau des PanoBoard V4 für den **Arduino Nano R4** und das daraus abgeleitete Layout der V6.
 
 | Baugruppe | Ausführung / Anzahl |
 | --- | --- |
@@ -48,11 +50,11 @@ Die ursprüngliche Stückliste beschreibt den abgebildeten mechanischen Aufbau. 
 <figure><img src="/images/articles/hardware/10.webp" alt="Panoramakopf mit geneigter Kamera" loading="lazy"/><figcaption>Die Neigeachse in einer ausgelenkten Stellung.</figcaption></figure>
 <figure><img src="/images/articles/hardware/11.webp" alt="Konstruktion mit Kamera in Hochformatausrichtung" loading="lazy"/><figcaption>Weitere Ansicht der Kameraausrichtung und Achslage.</figcaption></figure>
 
-## Wie der Aufbau entstanden ist
+## Entwicklung der Mechanik
 
 2003 begann ich mit der Panoramafotografie. Die erste automatisierte Plattform von 2008 nutzte RC-Servos und eine Conrad C-Control. Mit ungefähr vier Sekunden pro Bild war sie recht schnell, mechanisch aber nicht zuverlässig genug: Große Überlappung half bei Positionierfehlern, verhinderte jedoch nicht jede ausgelassene Bildspalte.
 
-<div class="video-callout"><div><span class="eyebrow">ENTWICKLUNGSGESCHICHTE / VIDEO</span><h3>Mein erster Pan-Tilt-Panoramakopf</h3><p>Das Video zeigt meinen ersten Pan-Tilt-Panoramakopf mit Servo-Triggerung.</p></div><a class="button primary" href="https://www.youtube.com/watch?v=dIgWIq7W5Yg" target="_blank" rel="noopener noreferrer">Ersten Panoramakopf auf YouTube ansehen ↗</a></div>
+<div class="video-callout"><div><span class="eyebrow">ENTWICKLUNGSGESCHICHTE / VIDEO</span><h3>Früher Panoramakopf mit Servoantrieb</h3><p>Die erste Ausführung nutzte einen Servo zur Kameraauslösung.</p></div><a class="text-link" href="https://www.youtube.com/watch?v=dIgWIq7W5Yg" target="_blank" rel="noopener noreferrer">Auf YouTube ansehen ↗</a></div>
 
 Eine Orion-/Merlin-Montierung war stabiler und per Bluetooth steuerbar, auf Bergtouren jedoch schwer. Wegen der tief in der Firmware verankerten Geschwindigkeitsgrenzen kam ich auf ungefähr sieben Sekunden pro Bild. Ein direkt angetriebener Schrittmotor an der Pan-Achse benötigte viel Strom zum Halten; ohne Microstepping blieb die Positionierung grob. Wegen des Gewichts von Motor und Akku kehrte ich zu RC-Servos mit Untersetzungsgetrieben zurück. Phil Warners [PanoDuino](https://www.diyphotography.net/panoduino-is-the-most-awesomest-360-diy-pano-head-yes-arduino-is-involved/) gab die mechanische Inspiration.
 
@@ -76,9 +78,9 @@ Zur damaligen Versorgung gehörten ein minigorilla-Akku mit 9.000 mAh und bis zu
 
 <details class="content-note"><summary>Damals erwogene Alternative: fertige Pan-/Tilt-Kits</summary><p>In den ursprünglichen Notizen hatte ich fertige ServoCity-Pan-/Tilt-Kits als mögliche Basis genannt. Ich habe diese Alternative selbst weder gesehen noch getestet. Die Übernahme der Steuerung würde Anpassungen erfordern, etwa das Abtrennen der internen Servo-Regelung. Ein vereinfachter Aufbau ohne externe Winkelgeber war eine damalige Überlegung, kein getestetes Ergebnis.</p></details>
 
-## Quelldateien und Weiterarbeit
+## Konstruktionsunterlagen und Quelldateien
 
-- [PanoBoard: Elektronik und Nano-R4-Umrüstung](https://github.com/TomNaiser/PanoBoard)
+- [PanoBoard auf GitHub](https://github.com/TomNaiser/PanoBoard)
 - [PanoDuinoControl: Firmware, Bewegung und Auslösung](https://github.com/TomNaiser/PanoDuinoControl)
 - [PanoramaControl: Windows-Anwendung](https://github.com/TomNaiser/PanoramaControl)
 - [PanoramaSoftware: Android, Dokumentation und Systemüberblick](https://github.com/TomNaiser/PanoramaSoftware)

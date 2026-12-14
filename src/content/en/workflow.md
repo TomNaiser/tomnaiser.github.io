@@ -1,232 +1,262 @@
-## The workflow at a glance
-
-A good gigapixel panorama starts with sound individual photographs. An unsuitable aperture, camera shake or exposure changes during the sequence often cannot be repaired satisfactorily afterwards. I therefore check the setup and camera before capturing hundreds of images.
-
-1. **Plan the location and capture window:** consider the view, access with heavy equipment, weather, light and room for other visitors.
-2. **Choose the capture and setup:** plan a landscape section or spherical panorama, select a lens, balance the camera and level the head; check parallax when nearby objects matter.
-3. **Set and test the camera:** check the focus target and depth of field, choose aperture, shutter speed and ISO, and keep the settings consistent throughout the sequence.
-4. **Plan and capture:** check overlap, coverage and timing; let the mechanism settle after every move.
-5. **Develop the RAW files:** denoise with DxO PhotoLab 9 and export consistently as 16-bit TIFF; correct vignetting later in PTGui Pro.
-6. **Stitch in PTGui:** import positions, use Align to Grid, and check control points and masks.
-7. **Correct in PTGui:** level the horizon, reposition misplaced source images and use the Mask tool for moving objects or objects cut by image seams.
-8. **Prepare for the web:** create krpano tiles, check tile size and file count, then publish.
-
-The detailed sections follow this same order. Capture examples and processing measurements accompany the relevant step, with camera and software versions identified where they matter.
-
-The [view from Herzogstand towards Munich, with close-ups of the city centre and the Allianz Arena](../panorama-system/#herzogstand-zoom), shows how much detail a panorama can hold.
-
-## Preparation
-
-[Prepare the capture: location, lens and camera check](../capture-preparation/)
-
 ## 01 · Level the tripod and panorama head
 
-I first align **the tripod and panorama head horizontally using the bubble level**, then check the camera itself. The heavy camera and telephoto lens load the head, and the mechanism flexes slightly. The camera can therefore hang at a small angle even when the base is level.
+The transmitter tower on the Ochsenkopf stands on the distant skyline of the Fichtel Mountains. A telephoto lens picks out the platforms on the tower but captures only a small part of the landscape. To record the entire ridge in the same detail, the panorama head moves the camera from frame to frame.
 
-I check the horizon across the planned pan range and the position of the middle image row. A reasonably horizontal pan helps PTGui’s **Align to Grid**. Poor alignment can produce a curved panorama with a wave-like horizon that is sometimes difficult to correct with vertical control points or Straighten.
+Level the tripod and head with the bubble level. Slide the camera and lens along the [mounting rail](../mechanics/) until the assembly balances throughout the planned tilt range. This reduces the load on the tilt motor.
 
-I balance the camera and lens and check that the tripod and mountings are secure. Slight flex, wind and settling still need to be taken into account. The [mechanics article](../mechanics/) shows the adjustable camera support.
+The mount can flex slightly under a long lens. Pan across the full scene and check that the middle row stays at the same height. An undulating horizon can be difficult to correct in PTGui.
 
-### Why balance the camera?
+<details class="content-note"><summary>When the scene includes a nearby object</summary>
 
-A front-heavy camera and lens apply extra torque to the tilt axis. Positioning the assembly appropriately reduces the drive load and helps make movement repeatable. Check balance with the actual equipment across the required tilt range; a stable horizontal position alone is not enough.
+A railing or tree may appear to shift against the background as the camera pans. Line up a nearby feature with a distant one and check whether they stay aligned throughout the pan. For spherical panoramas, test the tilt axis as well.
 
-### When does the “nodal point” matter?
+To minimise [parallax](https://hugin.sourceforge.io/docs/manual/Parallax.html), rotate the camera about the lens’s **entrance pupil**, often referred to as the “nodal point” in panorama photography. This position may differ from the mechanical balance point. The difference usually matters little when the entire scene is distant.
 
-For panorama capture this commonly used term refers to rotating approximately about the lens’s **entrance pupil**, so that nearby and distant objects do not shift relative to one another. This parallax is particularly relevant indoors and in spherical scenes containing nearby objects. **In my experience, the exact position is uncritical for distant landscapes as long as there are no nearby objects in the frame.**
-
-To test, align a nearby feature with a distant one and check their relative movement while panning. Consider both rotation axes for spherical capture. **Balancing and minimising parallax are different requirements** and may require a compromise on a particular head. [Hugin’s documentation explains panorama parallax.](https://hugin.sourceforge.io/docs/manual/Parallax.html)
+</details>
 
 ## 02 · Set the camera and check test exposures
 
-### Aperture: limit vignetting during capture
+### Check focus on a distant feature
 
-Even a modest brightness fall-off in every photograph can become a repeating pattern in a stitched sky. **The aperture must be appropriate at capture time.** A lens profile or calibration is not a reliable substitute for avoiding excessive vignetting in the first place.
+Enlarge the test exposure and see how clearly the platforms on the tower stand out against the sky. Once autofocus has acquired the subject, **switch to manual focus**. This keeps the distance fixed even when the frame contains only sky.
 
-For my 400 mm photographs, apertures around **f/10 to f/11 or smaller openings** have been useful. The exact setting depends on the lens. Earlier f/8 tests left objectionable patterns; even at f/13 my Sigma 100–400 mm retained a few percent corner fall-off. I check test photographs, corners and overlap before starting the full sequence.
+If the foreground also needs to be sharp, take a separate test shot. If depth of field is insufficient, try another focus distance, a smaller aperture or a different viewpoint.
 
-Stopping down also increases depth of field. Very small apertures can, however, reduce fine detail through diffraction. The setting therefore balances depth of field, optical performance and vignetting for the actual equipment. [Nikon explains this possible loss of resolution through diffraction.](https://onlinemanual.nikonimglib.com/faq/en/shooting_issues/images_not_sharp.html)
+### Set exposure and lock white balance
 
-### Shutter speed and ISO: sharp images take priority
+Set the camera to **RAW and manual exposure mode (M)**. Turn off Auto ISO and **lock white balance for the entire sequence**. Choose a preset that suits the light or set the colour temperature manually. Auto white balance can shift the colour of the sky from frame to frame.
 
-My current preference at long focal lengths is **1/1000 s or faster** when wind and movement call for it. I would rather raise ISO: **DxO PhotoLab with DeepPRIME** can reduce the additional noise very effectively. It cannot restore an image blurred by camera movement.
+At 400 mm, **f/10 to f/11** has worked well as a starting point for this setup. Stopping down increases depth of field and can reduce corner shading. At very small apertures, diffraction can soften fine detail. Check the edges of the frame as well as the centre.
 
-I set **exposure correctly before starting and do not change it during the sequence**. Aperture, shutter speed and ISO remain fixed. Automatic exposure changes between images would make later brightness matching harder. Test exposures therefore include important bright and dark parts of the scene.
+<figure><img src="/images/articles/workflow/vignetting-en.webp" alt="Dark corners form a repeating pattern across the lake in the upper panorama. The corrected version below has more even brightness." width="2040" height="960" loading="lazy" decoding="async"/><figcaption>Vignetting is exaggerated here to show the pattern. Dark bands stand out most clearly across even areas of water or sky. <span class="illustration-credit">AI-generated landscape</span></figcaption></figure>
 
-### What should be in focus? Depth of field and foreground
+With a long lens in windy conditions or a moving subject, aim for **1/1000 s or faster**. Raise ISO if needed. DeepPRIME can reduce the extra noise during RAW processing. Camera shake is much harder to correct.
 
-Decide **which range of distances needs to be sharp** before starting. For a distant landscape, focus on a suitable distant feature and inspect a magnified test photograph. An infinity mark on the lens alone is not a reliable check.
+Photograph the brightest and darkest parts of the scene with the same settings. Check the histogram and highlight warnings for overexposure in bright clouds and sunlit areas. If clouds are moving, take a test shot in full sunlight as well. Adjust the exposure before starting, then keep **aperture, shutter speed and ISO** fixed.
 
-A sharp background does not guarantee a sharp foreground. Usable **depth of field** depends on focal length, aperture, focus distance and the required level of detail. Nearby grass, branches or railings may look distinctly blurred when exploring a gigapixel image. Decide before capture whether to accept that blur, exclude the foreground or adjust distance, aperture and focus planning. This is particularly important in spherical panoramas with nearby subjects.
+<details class="content-note"><summary>Electronic shutter and RAW bit depth on the Sony A7R V</summary>
 
-I first focus using **autofocus**, then switch to **manual focus**. This focus lock prevents the camera from refocusing during the sequence. I check the important distance range and, where relevant, the foreground before the full sequence. **Development offers only limited sharpening correction; there is little scope to rescue incorrectly set focus.** I save the images as **RAW**, retaining processing latitude and smooth gradients. The **Sony A7R V records 14-bit RAW data**; continuous shooting with the Compressed RAW file type uses 12 bits. [Sony documents the bit depth and this exception in the help guide.](https://helpguide.sony.net/ilc/2230/v1/en/print.pdf)
+The fully electronic shutter reduces wear during long sequences. Sequential readout can distort moving subjects, so the head must settle before each exposure even at fast shutter speeds. Flickering artificial light can also cause banding.
 
-### Silent shutter for long image sequences
+The Sony A7R V records 14-bit RAW files. Continuous shooting with the “Compressed” RAW file type reduces bit depth to 12 bits.
 
-I consistently use **silent shutter: a fully electronic exposure**, to avoid cycling the mechanical shutter for every photograph.
+[Earlier cameras and capture intervals in the archive](archive/#cameras-and-capture-intervals)
 
-Sequential sensor readout can still cause rolling-shutter distortion when the camera or subject moves. A short exposure does not eliminate that effect; the head must settle before each photograph. Flickering artificial light can also cause brightness bands. [Sony describes these silent-shooting limitations](https://www.sony.com/electronics/support/e-mount-body-ilce-1-series/ilce-1/articles/00122352).
-
-**A capture example from 2023:** Sony A7R II with Minolta AF 100–400 mm F4.5–6.7 APO at 400 mm, f/11, 1/400 s and ISO 100–200; DeepPRIME also made ISO 500 useful. In those experiments I observed brightness gradients and avoided exposures shorter than roughly **1/600 s**. That describes those photographs, not a general silent-shutter limit. I now use the A7R V and prefer 1/1000 s or faster where appropriate.
+</details>
 
 ## 03 · Plan the grid and capture the sequence
 
-Field of view, focal length, coverage and overlap must work together. I generally use **30–40% overlap**, aiding alignment and allowing problem image edges to be cropped during stitching. Overlap does not replace a suitable aperture.
+### Plan the grid for alignment
 
-Moving clouds and their shadows alter scene brightness. [The PTGui grid view below](#ptgui-align-to-grid) shows the strong brightness differences caused by fast-moving clouds in the Fichtelgebirge panorama. Starting a large panorama shortly before sunset can also produce substantial gradients. Choosing the capture window matters as much as configuring the grid.
+Use an **orthogonal grid** wherever the subject and coverage allow. The camera visits the same tilt angles in every column. Each pan step advances the head by a fixed angle. The step size can differ between axes.
 
-The platform must settle after each move before exposure. The camera also needs time to save files. In my earlier RAW setup, this limited acquisition to about **2–3 seconds per image**; this is a historical observation, not a universal limit of the current system.
+PTGui can then use **Align to Grid** to position the images. The row and column counts, starting corner and direction of travel must match the capture sequence. In the model, the direction reverses after each column.
 
-### Test settling time and overlap together
+<div data-panorama-model></div>
 
-**Settling time** is the wait after moving the head while mechanical oscillations die away. It depends on the load, movement, structure and wind. A short exposure and sufficient settling time have different jobs; neither automatically replaces the other. Test the wait with the actual camera and lens after representative movements.
+### Check horizontal alignment and exposure
 
-Overlap must work **horizontally and vertically**. Shared scene content supports alignment and leaves room for image edges, masks and seam placement. A small sequence, such as a 2 × 2 grid, reveals more than one test exposure: are frames sharp after movement, are focus and depth of field adequate, and do neighbours cover the scene without gaps?
+Pan along the middle row from left to right. Check that the horizon stays at the same height on the left, in the centre and on the right. If it rises or falls, level the head again and recheck both ends of the sweep. Check the brightest areas across the entire grid for overexposure.
 
-| Check before the full sequence | What matters |
+A **2 × 2 test sequence** checks both axes. **30–40% overlap** has worked well with this setup. The settling time depends on lens weight, step size and wind.
+
+| Check | What to look for |
 | --- | --- |
-| Capture type and lens | Coverage, detail resolution, image count and available movement range. |
-| Balance and rotation axes | Actual load, camera tilt and nearby/distant feature shift where relevant. |
-| Focus and depth of field | Important subject sharp; any blurred foreground deliberately accounted for. |
-| Aperture | Balance depth of field, edge quality and vignetting against diffraction. |
-| Shutter speed and ISO | Sharp frames in the actual conditions; consistent exposure throughout the sequence. |
-| Settling time | Camera sufficiently still after typical movements; allow for capture and saving. |
-| Image overlap | Enough shared area horizontally and vertically, without gaps. |
+| Coverage | Does the grid include the edges of the scene and room for cropping? |
+| Overlap | Do adjacent frames share clear features both vertically and horizontally? |
+| Settling time | Do fine edges stay sharp after a pan or tilt step? |
+| Focus and exposure | Are fine details sharp and highlights preserved in all four frames? |
+| Available time | Is there time to move, expose and save every frame before the light changes? |
 
-### Check the capture plan and start
+### Changing light and capture time
 
-In the preview, I check the camera profile, coverage, overlap and waits between photographs. I then transfer the plan and wait for the head to confirm it. Capture begins when I press Start. While the firmware moves the camera and releases the shutter, the app shows progress and any warnings.
+Fast-moving clouds cast shadows across the **Fichtel Mountains panorama** during capture. Parts of the row of trees in the foreground went from sunlight to shade between exposures. The [PTGui grid view](#ptgui-align-to-grid) shows the resulting changes in brightness.
 
-Android and Windows save the capture history and write camera positions to a Papywizard XML file. Before exporting, I check that everything has been saved. After an interruption, I first check the connection and the head’s reference position. I can then continue from the interrupted column or repeat the previous one. Spherical captures keep their original bands. This continuation also needs to be loaded before I start it.
+Choose a period of steady light whenever possible. Close to sunset, the light can change considerably between the first and last columns. When clouds are moving fast, one of the most effective measures is to **capture the entire panorama as quickly as possible**. The shorter the interval between neighbouring frames, the less distance a shadow can travel.
 
-The [recovery example](../software/#example-continue-an-interrupted-sequence) explains the steps. The [software page lists the versions tested together](../software/#tested-reference-and-useful-guides), including the apps, firmware and motor profile. Before an important sequence, I test the settings with my setup. Another field test of recovery after a real fault, and testing on the Surface, are still to come.
+The target for the panorama head is **one frame per second**. At that rate, a sequence of 500 frames would take about 8 minutes and 20 seconds. Within each second, the head has to reach the next position and settle before the shutter fires. The next development step is to upgrade the servo control hardware to support **cascade control**, with the aim of reducing settling time.
 
-The controller records measured angles with shutter-trigger events. These records help arrange the images in PTGui but do not verify that the camera saved each file or that it is sharp. Completeness and image quality must be checked against the actual camera files. Repeating a column or spherical band creates additional files that must be accounted for when assembling the stitching project.
+### Capture and check the sequence
 
-I previously used the light Lumix FZ28 and FZ200 bridge cameras extensively, appreciating their zoom range. At comparable coverage and long focal length, a full-frame camera can reduce the number of images and acquisition time; my full-frame photographs also provide more latitude for noise. The camera choice therefore affects the whole plan.
+Check the camera profile, coverage and delays in the app. Transfer the plan to the head, wait for confirmation and start the sequence. Monitor progress and warnings in the app. The Android and Windows apps record the measured angles in a **Papywizard XML file**.
+
+Match the RAW files to the log. A recorded shutter command alone does not confirm that the camera saved an image. Identify any repeated columns before processing to keep the files in grid order.
+
+<details class="content-note"><summary>Resuming an interrupted sequence</summary>
+
+Check the connection and reference position first. A continuation job covers the remaining positions from the affected or preceding column. Spherical sequences keep their original bands. Transfer the job, wait for confirmation and start it separately.
+
+The [recovery example](../software/#example-continue-an-interrupted-sequence) and the [current test results](../software/#tested-reference-and-useful-guides) describe the limits of this feature.
+
+</details>
 
 ## 04 · Develop the RAW files
 
-A RAW file holds largely unprocessed sensor measurements. **Developing** turns them into a usable colour image: reconstructing colour values, setting white balance and tone, reducing noise and applying appropriate optical corrections. Unlike a finished in-camera JPEG, these choices can be recalculated later from the RAW data.
+### From the RAW file to the tower on the Ochsenkopf
 
-I use **[DxO PhotoLab 9](https://www.dxo.com/dxo-photolab/)**. DeepPRIME makes the higher ISO needed for short exposures useful while retaining fine detail. Alternatives include [Capture One](https://www.captureone.com/), Adobe Lightroom or Camera Raw, and the free RAW developers [darktable](https://www.darktable.org/) and [RawTherapee](https://rawtherapee.com/). Results depend on the camera, lens and profiles as well as the software.
+Start with a representative frame in **[DxO PhotoLab 9](https://www.dxo.com/dxo-photolab/)**. Look at the supports and platforms on the tower to judge how much detail survives processing. The uniform sky makes noise easier to assess. Adjust DeepPRIME noise reduction so the fine struts remain distinct.
 
-### Worked example: Fichtelgebirge
+[Jump to the PhotoLab settings for the sequence ↓](#apply-the-settings-to-the-sequence)
 
-My [Fichtelgebirge panorama](https://d1cq0fc6qm76ez.cloudfront.net/Fichtelgebirge011126/index.html) illustrates the process from RAW development to the finished panorama. Close-ups of the transmission tower on the Ochsenkopf show the development in DxO PhotoLab 9; the subsequent PTGui screenshots show how the individual photographs are aligned and stitched together.
+<figure><img data-full-size="/images/articles/workflow/dxo-before-deepprime.webp" src="/images/articles/workflow/dxo-before-deepprime-preview.webp" alt="Transmission tower comparison: RAW image on the left, DxO PhotoLab preview with ClearView Plus and contrast enhancement on the right" width="1200" height="724" loading="lazy"/><figcaption>RAW development in DxO PhotoLab 9. Left: the RAW image. Right: the PhotoLab preview with ClearView Plus, contrast enhancement and other development settings.</figcaption></figure>
 
-<figure><img data-full-size="/images/articles/workflow/dxo-before-deepprime.webp" src="/images/articles/workflow/dxo-before-deepprime-preview.webp" alt="Transmission tower comparison: RAW image on the left, DxO PhotoLab preview with ClearView and contrast enhancement on the right" width="1200" height="724" loading="lazy"/><figcaption>RAW development in DxO PhotoLab 9. Left: the RAW image. Right: the PhotoLab preview with ClearView, contrast enhancement and other development settings. Click to enlarge.</figcaption></figure>
+<figure id="ochsenkopf-detail"><img data-full-size="/images/articles/workflow/dxo-with-deepprime.webp" src="/images/articles/workflow/dxo-with-deepprime-preview.webp" alt="Detail of the transmission tower on the Ochsenkopf from a fully developed TIFF image processed in DxO PhotoLab 9 with DeepPRIME XD3 noise reduction" width="621" height="1200" loading="lazy"/><figcaption>Detail view of a fully developed TIFF image processed in DxO PhotoLab 9 using DeepPRIME XD3 AI-powered noise reduction. The crop and magnification differ from the preceding illustration.</figcaption></figure>
 
-<figure><img data-full-size="/images/articles/workflow/dxo-with-deepprime.webp" src="/images/articles/workflow/dxo-with-deepprime-preview.webp" alt="Detail of the transmission tower on the Ochsenkopf from a fully developed TIFF image processed in DxO PhotoLab 9 with DeepPRIME XD3 noise reduction" width="621" height="1200" loading="lazy"/><figcaption>Detail view of a fully developed TIFF image processed in DxO PhotoLab 9 using DeepPRIME XD3 AI-powered noise reduction. The crop and magnification differ from the preceding illustration. Click to enlarge.</figcaption></figure>
+### Apply the settings to the sequence
 
-### Corrections depend on the camera and lens
+Before batch processing, select a few adjacent RAW files, ideally with both sky and landscape in each frame. Check the following settings in **DxO PhotoLab 9** on this small sample.
 
-RAW development is **camera- and lens-specific**. Sensor noise, colour response, distortion and edge sharpness vary. DxO measures camera/lens combinations and supplies matching [optics modules](https://userguides.dxo.com/photolab/en/overview/). Adapted or unsupported combinations need checking; an arbitrary profile cannot replace the correct one.
+| PhotoLab setting | How to apply it across the sequence |
+| --- | --- |
+| [Optics module](https://userguides.dxo.com/photolab/en/overview/) | Verify the camera and lens combination, especially with adapted lenses. Use chromatic aberration correction to remove colour fringes if needed. |
+| White balance | Apply the same colour temperature and tint from the reference frame to the entire sequence. |
+| Vignetting | **Switch it off in PhotoLab.** Correct corner shading across the whole project in **PTGui Pro** during stitching. |
+| ClearView Plus | For hazy ridges, increase the setting in PhotoLab until distant outlines become clearer. Use **no more than 25%** across the sequence. |
+| Sensor dust | Check areas of plain sky for dark spots in the same position in several frames. Retouch them before export. |
 
-I process the whole sequence with coordinated settings and a consistent white balance. Vignetting could already be corrected during development in DxO PhotoLab. **For my panoramas, however, I get better results by leaving vignetting correction entirely to PTGui Pro.** I therefore disable it in PhotoLab. This avoids two programs independently correcting the same brightness fall-off. Other corrections, such as chromatic aberration, are applied during development when needed.
+<aside class="content-note"><strong>Limit DxO ClearView Plus to 25% in this workflow.</strong> Stronger local contrast adjustments can interfere with subsequent vignetting correction in PTGui. This limit is based on experience with these panoramas.</aside>
 
-PTGui then receives consistently developed, denoised source images, helping alignment, blending and exposure matching. Development cannot repair camera shake or an unsuitable aperture.
+If the sky shows repeating brightness gradients, process the same frames again with ClearView Plus switched off. If the pattern disappears, reduce the setting or leave it off. Then apply the tested settings to the rest of the sequence.
 
-### Sharpening: only limited scope for correction
+Export **lossless 16-bit TIFF files** to preserve smooth tonal gradients. In this example a **41 MB** RAW file produced a **214 MB** TIFF. At that rate, 500 frames require about 107 GB.
 
-A small sharpening adjustment can improve the impression of sharpness. **There is little scope to rescue incorrectly set focus during development.** The intended focus plane and adequate depth of field must already be present in the photographs. That is why focus is checked before the sequence.
-
-### Test haze correction before batch processing
-
-**ClearView Plus** can reveal distant details but also create gradients within each image. In my tests these appeared as repeating sky patterns that ordinary DxO or PTGui correction did not fully remove. Around 40% overlap and edge cropping helped partially. I therefore test strong haze correction on a representative area first.
-
-### Output and storage
-
-I export **lossless 16-bit TIFF files** for PTGui, retaining smooth gradients for further processing and limiting banding. A roughly **41 MB** RAW file became around **214 MB** TIFF in my example, approximately five times larger. More than 500 photographs create substantial intermediate storage.
-
-I retain the RAW files for future processing and remove unnecessary TIFF intermediates after finishing the panorama. Chromatic aberration had comparatively little effect with my equipment and usual settings.
+Keep the RAW files for future processing. The TIFF files are now ready for stitching in capture order.
 
 ## 05 · Align and stitch in PTGui
 
-I load the TIFF sequence and import **Papywizard position records** for an initial arrangement. With a reasonably horizontal head, **Align to Grid** works very well for the regular capture grid, including sky and blurred foreground photographs that provide few useful control points.
+The grid planned in step 03 determines how PTGui can position the TIFF files. Choose the first applicable method in this order of preference.
 
-A poorly aligned head or a camera tilted by mechanical flex can create a wave-like horizon. Correcting it with vertical control points and horizon alignment is sometimes difficult. I therefore check the camera’s actual orientation as well as the bubble level. Moving clouds are also unreliable control-point references despite their visible texture.
+1. **Align to Grid** is the preferred method for regular sequences. Rows, columns and capture order establish an initial position even for frames of featureless sky.
+2. **Papywizard XML** is the fallback for irregular capture patterns such as spherical bands with different frame counts. Match the files to the recorded angles, especially if a column was repeated.
+3. **Manual positioning** is the last resort when neither a regular grid nor reliable orientation data are available. Place individual frames in the Panorama Editor.
 
-<figure><img data-full-size="/images/articles/workflow/ptgui-before-alignment.webp" src="/images/articles/workflow/ptgui-before-alignment-preview.webp" alt="PTGui detail view with displaced buildings and trees before alignment" width="1200" height="728" loading="lazy"/><figcaption>Before alignment: displaced source images are clearly visible along buildings and trees. Click to enlarge.</figcaption></figure>
+<figure><img data-full-size="/images/articles/workflow/ptgui-before-alignment.webp" src="/images/articles/workflow/ptgui-before-alignment-preview.webp" alt="PTGui detail view with displaced buildings and trees before alignment" width="1200" height="728" loading="lazy"/><figcaption>Before alignment: displaced source images are clearly visible along buildings and trees.</figcaption></figure>
 
-<figure id="ptgui-align-to-grid"><img data-full-size="/images/articles/workflow/ptgui-align-to-grid.webp" src="/images/articles/workflow/ptgui-align-to-grid-preview.webp" alt="PTGui overview of the Fichtelgebirge after Align to Grid with red source-image outlines and strong brightness differences caused by cloud shadows" width="1200" height="197" loading="lazy"/><figcaption>After Align to Grid: the source images follow the capture grid. Red outlines show their arrangement. Fast-moving clouds and their shadows caused strong brightness differences during capture. Click to enlarge.</figcaption></figure>
+<figure id="ptgui-align-to-grid"><img data-full-size="/images/articles/workflow/ptgui-align-to-grid.webp" src="/images/articles/workflow/ptgui-align-to-grid-preview.webp" alt="PTGui grid with red frame outlines and alternating bright and dark sections in the row of trees in the foreground" width="1200" height="197" loading="lazy"/><figcaption>The red outlines show the frames after Align to Grid. The abrupt changes in brightness between adjacent frames are most visible in the row of trees in the foreground. The shadows cast by fast-moving clouds remain <a href="#reducing-brightness-differences-caused-by-cloud-shadows">difficult to correct fully</a>.</figcaption></figure>
 
-PTGui then searches for **control points in the overlapping image areas**: matching scene details in neighbouring photographs. The following **optimisation step** uses these control points to align the images precisely with one another.
+### Overlap and control points
 
-### Check the grid arrangement
+Check the horizontal and vertical overlap between adjacent frames before fine alignment. Repositioning can bring shared details together but cannot recover gaps in the original coverage.
 
-After optimisation I check the arrangement of the source images across the entire panorama. Displaying their outlines helps identify offsets and deviations from the capture grid.
+Use **PTGui** to generate **Control Points** between overlapping frames. Fixed features such as building corners are more reliable than moving clouds. Review the point pairs and run the optimiser to refine image alignment.
 
-<figure><img data-full-size="/images/articles/workflow/ptgui-optimized.webp" src="/images/articles/workflow/ptgui-optimized-preview.webp" alt="Optimised Fichtelgebirge panorama in PTGui with red source-image outlines and transparent edges" width="1200" height="185" loading="lazy"/><figcaption>Optimised panorama with source-image outlines displayed. Image positions can be inspected across the entire capture before checking the horizon and brightness gradients. Click to enlarge.</figcaption></figure>
+<figure><img src="/images/articles/workflow/control-points-en.webp" alt="Two overlapping frames with three numbered pairs of control points on the church and nearby buildings. The aligned panorama appears below." width="2040" height="960" loading="lazy" decoding="async"/><figcaption>The green outlines mark the overlap. Matching numbers identify the same feature in both frames. <span class="illustration-credit">AI-generated landscape</span></figcaption></figure>
 
-### Horizon, exposure matching and masks
+### Check alignment, horizon and exposure
 
-In **PTGui Pro 12**, I typically used **four to eight vertical control points** or Straighten to level the horizon. Correct geometry also supports useful brightness matching. I inspect Exposure Fusion and Tone Mapping in the exposure/HDR settings; Keep current can preserve already useful exposure/vignetting values. Remaining individual exposure differences can be adjusted manually.
+After optimisation, display the image outlines. In the Fichtel Mountains example, look along the ridge where the forest meets the sky. Frames containing mostly sky often lack the distinctive features needed for automatic alignment.
 
-Moving cars and people can produce ghosts or double edges. An object cut at a source-image edge or stitching seam can also often be corrected using the **Mask tool in PTGui Pro**: red excludes areas, while green marks wanted image content. Another photograph must contain suitable object or replacement information. [PTGui’s masking tutorial includes a person cut by a seam.](https://www.ptgui.com/examples/masktutorial.html)
+<figure><img data-full-size="/images/articles/workflow/ptgui-optimized.webp" src="/images/articles/workflow/ptgui-optimized-preview.webp" alt="Optimised Fichtelgebirge panorama in PTGui with red source-image outlines and transparent edges" width="1200" height="185" loading="lazy"/><figcaption>Optimised panorama with source-image outlines displayed. Image positions can be inspected across the entire capture before checking the horizon and brightness gradients.</figcaption></figure>
 
-Masks cannot restore parts missing from every source photograph. A different final crop may be useful in that case. Masks select information that was actually captured.
+If a frame includes only a narrow strip of the ridge, add control points manually on distinctive features and run the optimiser again. Use the grid to place frames of featureless sky or blurred foreground that lack reliable control points. [LooseTileAlignment.py](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/LooseTileAlignment.py) can help with this. Even one misplaced sky frame can throw off automatic exposure matching.
 
-### If residual vignetting remains
+Level the horizon using **Straighten** or about **four to eight vertical control points** on edges known to be vertical. Then match exposure and correct vignetting in **PTGui Pro**.
 
-I perform the actual vignetting correction in **PTGui Pro**, checking exposure matching and edge cropping. My Sigma 100–400 mm had a fairly flat centre with a steeper fall-off towards the corners. In experiments with PhotoLab 7, a matching profile and increasing overlap from **25% to 35%** noticeably improved the result. Today I deliberately leave vignetting correction until PTGui; the earlier profile experiment is not a second correction stage in my current workflow.
+### Optimise exposure and vignetting separately
 
-Calibration can use a sequence of featureless sky images captured with **identical settings and focus**. Averaging them gives a two-dimensional brightness profile for the 16-bit TIFF sequence. My [**VignettingCorrection.py**](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/VignettingCorrection.py) implements this approach. It worked in some cases and not others. It cannot reliably undo an unsuitable aperture choice after capture.
+If the edges of individual frames are still visible in the sky, try alternating the two corrections in **Exposure/HDR**.
 
-<figure><img data-full-size="/images/articles/workflow/ptgui-horizon-vignetting.webp" src="/images/articles/workflow/ptgui-horizon-vignetting-preview.webp" alt="PTGui overview after horizon and vignetting correction without red source-image outlines" width="1200" height="161" loading="lazy"/><figcaption>After horizon and vignetting correction: overview without red source-image outlines. Chequered areas at the edges contain no image data and must be considered when choosing the final crop. Click to enlarge.</figcaption></figure>
+1. Select **Keep current** for vignetting and optimise exposure only.
+2. Select **Keep current** for exposure and optimise vignetting only.
+3. Inspect the transitions in both sky and landscape. Repeat the two passes only while the result continues to improve.
+
+If dark corners persist and there is enough overlap, crop the edges of the **source images** slightly in PTGui. Check that adjacent frames still overlap sufficiently. For repeating bands, also check the [ClearView Plus setting in PhotoLab](#apply-the-settings-to-the-sequence).
+
+### Reducing brightness differences caused by cloud shadows
+
+In PTGui, manually adjusting the **Exposure Offset** of individual frames under **Image Parameters** can reduce the contrast across a seam. But when a cloud shades only part of the row of trees, raising the exposure also brightens the sunlit areas and the sky. Large local differences in illumination remain difficult to correct this way.
+
+<figure><img data-full-size="/images/articles/workflow/ptgui-horizon-vignetting.webp" src="/images/articles/workflow/ptgui-horizon-vignetting-preview.webp" alt="PTGui overview after horizon and vignetting correction without red source-image outlines" width="1200" height="161" loading="lazy"/><figcaption>After horizon and vignetting correction: overview without red source-image outlines. Chequered areas at the edges contain no image data and must be considered when choosing the final crop.</figcaption></figure>
+
+### A possible approach to local lighting correction
+
+How precisely could a simple prompt guide the correction?
+
+*“Remove the cloud shadow from the row of trees in the foreground. Match the brightness of the shaded trees to the sunlit trees beside them. Leave the sky and background unchanged.”*
+
+Whether a prompt alone would be enough is an open question. A particularly promising approach would combine **AI-based lighting analysis with mathematical optimisation in the gradient domain**.
+
+1. **Estimate the lighting.** Where overlapping frames show the same trees in different light, they provide a direct comparison of the effect of the cloud shadow. An AI model could use this evidence to estimate how much of the difference comes from the changing light and which parts of the canopy are naturally darker.
+2. **Calculate the brightness across the scene.** In the gradient domain, the quantities of interest are differences in brightness between neighbouring pixels. The optimisation could reduce the estimated effect of the shadow while retaining the fine contrast along branches and leaves. Sunlit sections of the row of trees would provide a brightness reference.
+
+The crucial test would be to compare the result with the original frames at 100% magnification. Are the fine branches still intact? Seen as a whole, the row of trees should also look evenly lit across the seams. This approach is a proposal for future panoramas.
 
 ## 06 · Inspect the finished panorama
 
-The result of the processing shown here can be explored interactively in the [panorama](https://d1cq0fc6qm76ez.cloudfront.net/Fichtelgebirge011126/index.html), with zooming down to the fine details.
+Start with the full panorama. Check the horizon and make sure the final crop excludes the chequered areas along the edges. Repeating dark bands are particularly easy to spot in the sky.
 
-Before publishing I inspect the panorama at high magnification: transitions, ghosts, unexpected gaps, sharpness, horizon and brightness patterns. Moving objects and difficult blends need checking in context, beyond the individual control points.
+Next, zoom to **100%**. Compare the tower with the developed frame from step 04. Check buildings and treetops for displaced or doubled edges.
 
-The practical corrections in the PTGui project are **levelling the horizon**, repositioning misplaced source images and masking problematic objects. A misplaced “tile” here means a source photograph in the stitching project; web tiles are created in the next step. Inspecting sharpness establishes whether capture succeeded; it does not refocus the photographs in PTGui.
+| What you see | What to check in PTGui |
+| --- | --- |
+| An edge jumps at a seam | Check the overlap and control points for that pair, then optimise again. |
+| A moving subject appears twice | Use the Mask Tool to mark the preferred image area in green and areas to exclude in red. |
+| A pattern of dark corners repeats | Check vignetting, cropping and blending together. |
+| The row of trees darkens abruptly at a seam | Compare the Exposure Offset of adjacent frames. Watch the sky as you adjust the trees. |
 
-<!-- EDITORIAL: Upload the pixelation tool to the GitHub repository and add its exact link here. Do not expose a broken visitor link in the meantime. -->
+A mask can only recover detail that appears in another frame. Render the panorama at full resolution and check the corrected areas in the exported file.
 
 ## 07 · Create krpano tiles and publish
 
-**krpano** combines preparation tools with an interactive browser-based panorama viewer. A gigapixel image cannot sensibly be loaded all at once like an ordinary photograph: its size, memory requirements and download time would get in the way.
+### From the stitched panorama to zoom levels
 
-I therefore use krpano to generate **small image tiles at several resolution levels**. The overview uses a low-resolution level; zooming loads only the tiles needed for the visible area. Visitors can explore fine detail without downloading the entire panorama first. The [krpano tools](https://krpano.com/docu/tools/) create the required structure.
+Where possible, export the finished panorama from PTGui as a flattened image with **16 bits per channel**. For very wide panoramas, check the [input format limits](#file-limits) before exporting. At 336,384 pixels wide, the Fichtel Mountains example exceeds the PSB import limit of [krpano Tools](https://krpano.com/docu/tools/). BigTIFF and KRO are options for images of this size.
 
-**MAKE PANO (MULTIRES)** generates multiple resolution levels. The viewer later loads only the tiles needed for its current view and zoom. In my earlier comparison, FLAT generated about **ten times as many files** as the chosen MULTIRES output.
+Check the settings below, then drag the panorama file onto **MAKE PANO (MULTIRES)**. The viewer loads the overview first and fetches the tiles needed for the visible area as you zoom in.
 
-**File count matters operationally:** it affects uploading, the overhead of transferring many small files, and whether the selected hosting plan’s file limits are met. I therefore check tile count together with storage requirements before uploading. No universal provider limit is assumed here.
+| Parameter | Setting and effect |
+| --- | --- |
+| Template | Choose **MULTIRES** to create several resolution levels. FLAT produced many more files in an [earlier comparison](archive/#tile-sizes-and-upload-times). |
+| Configuration | Before conversion, enable multiple resolutions with `multires=true` in the active template, for example `templates/multires.config`. |
+| Tile size | Set `tilesize=2048` for tiles up to 2048 × 2048 pixels. Larger tiles reduce the file count but require more data per request. |
 
-My earlier output could contain **around 30,000 files**. Small **512-pixel tiles of about 64 kB** caused substantial overhead; I observed upload speeds as low as approximately **30 kB/s**. Switching to **2048-pixel tiles**, configured through `multires.config` / `tilesize`, reduced file count and improved uploads.
+The [published pano.xml](https://d1cq0fc6qm76ez.cloudfront.net/Fichtelgebirge011126/pano.xml) for this example contains **four resolution levels**, from **41,984 × 3,838** to **336,384 × 30,738 pixels**. Check the tile size there after conversion. To change it, regenerate the tiles with the updated template.
 
-krpano output includes HTML, XML and JavaScript. Flash files produced by older versions are historical and unnecessary on this website. Tiled output was smaller than the large PSB. Full panoramas remain on AWS/CloudFront; this website initially shows a local preview and opens the interactive image on request. Further images are published on Gigapan.
+The 2048-pixel setting is specific to this project. For rendering performance, the [krpano documentation](https://krpano.com/docu/tools/config/#tilesize) recommends **512 pixels**. For a new panorama, compare loading times on a phone with the time needed to upload the files.
 
-### Large files: creating, opening and tiling are different
+<figure><img src="/images/articles/workflow/multires-en.webp" alt="Three resolution levels with the same area highlighted. Four tiles cover the view around the church at the finest level." width="2040" height="960" loading="lazy" decoding="async"/><figcaption>In this example, each level doubles the pixel count along both axes. At the finest level, the viewer needs four of the 48 tiles for the highlighted area. <span class="illustration-credit">AI-generated landscape</span></figcaption></figure>
 
-**PTGui can generate PSB panoramas wider or taller than 300,000 pixels.** The **300,000 × 300,000-pixel** limit concerns opening them in Photoshop, rather than PTGui output in general. [PTGui explicitly explains this distinction.](https://www.ptgui.com/faq/)
+### Publishing on Amazon S3
 
-The next program’s input support also matters: current **krpano documentation lists a 300,000 × 300,000-pixel PSB limit** too. **BigTIFF or KRO** are options for larger intermediates there. Tiled display and PSB input limits are separate questions; a larger PTGui PSB is not automatically guaranteed to work directly in krpano. [Supported krpano formats](https://krpano.com/docu/tools/).
+Upload the complete output folder to Amazon S3, keeping the HTML, XML, JavaScript and tile directories in their original structure. Open `index.html` through CloudFront. Test the published view on a computer and a phone. Make sure both the overview and the most detailed level load all the way to the edges.
 
-Format and application limits also differ for TIFF and JPEG. Classic TIFF is limited to roughly **4 GB**; PTGui can switch to **BigTIFF** for larger files. JPEG allows up to **65,535 pixels per side**, while some applications limit opening to about **30,000 pixels**. For Gigapan I have used a merged, flattened **16-bit PSB with PackBits compression**.
+### Find the tower in the panorama
 
-## Workstation and documented processing times
+[Open the Fichtel Mountains panorama ↗](https://d1cq0fc6qm76ez.cloudfront.net/Fichtelgebirge011126/index.html)
 
-My current processing workstation uses an **Intel Core i9-13900**, **ASUS ProArt Z790-Creator**, **64 GB RAM** and an **NVIDIA GeForce RTX 3090**. The CPU handles general processing, while RAM holds large image data sets. The GPU supports suitable operations such as DeepPRIME and GPU-accelerated stitching.
+Follow the wooded ridge to the Ochsenkopf. Zoom in and compare the platforms on the tower with the [close-up in step 04](#ochsenkopf-detail). On a phone, drag with one finger and pinch with two to zoom.
 
-Sufficient RAM, fast SSDs and a suitable GPU help when processing large image sequences. They shorten development, loading and stitching. Correct capture remains essential: a different computer cannot replace sharpness, a suitable aperture or constant exposure.
+<details class="content-note"><summary id="file-limits">File formats and limits for large panoramas</summary>
 
-**Earlier workstation for the following observations:** eight-core 9th-generation Intel i7, Gigabyte Z390, **RTX 3090**, 64 GB DDR4-3000 and a **1 TB Samsung 970 Evo M.2 SSD**. Loading hundreds of TIFF files of about 200 MB each took less than a minute; subsequent editing was also noticeably smoother.
+**There is no general 300,000-pixel limit on panorama width.** The top resolution levels in the krpano configurations measure **373,248 × 21,296 pixels** for the [Fichtel Mountains on 18 October 2025](../../panoramas/image/fichtelgebirge181025/) and **361,472 × 28,228 pixels** for [Hochstaufen](../../panoramas/image/hochstaufenv20/). These dimensions do not identify the original intermediate file format.
 
-These earlier project measurements illustrate the scale. They are neither measurements from today’s i9 workstation nor a direct hardware benchmark:
+- **PTGui and Photoshop.** The [PTGui FAQ](https://ptgui.com/faq/) confirms that PTGui can write larger PSB files. Photoshop supports up to 300,000 pixels per dimension. A width of 310,000 pixels already exceeds that limit regardless of height.
+- **krpano Tools.** The [format documentation](https://krpano.com/docu/tools/) lists the same limit for PSB input and no corresponding limit for **BigTIFF** or **KRO**. A tiled panorama can exceed the PSB input dimensions.
 
-- **GTX 980:** 650 images, 10 × 65, each 5304 × 7952 pixels; around two hours. Output: 237,875 × 54,107 pixels, PSB about 31 GB.
-- **RTX 3090 and PTGui 12.13:** 395 images, each 5304 × 7952 pixels; output 227,230 × 23,426 pixels in under 20 minutes.
+Format and application limits also differ for TIFF and JPEG. Classic TIFF is limited to roughly **4 GB**; PTGui can switch to **BigTIFF** for larger files. JPEG allows up to **65,535 pixels per side**, while some applications limit opening to about **30,000 pixels**. The PTGui export settings for Gigapan were **PSB**, **16 bit**, **Compression → PackBits** and **Layers → Flattened**.
 
-## Tools and sources
+</details>
 
-- [DxO PhotoLab 9](https://www.dxo.com/dxo-photolab/) – RAW development, lens correction and DeepPRIME denoising.
-- [Capture One](https://www.captureone.com/) – alternative RAW processing from my earlier experiments.
-- [PTGui](https://ptgui.com/) and its [user forum](https://groups.google.com/g/ptgui) – stitching, grid alignment and practical discussion.
-- [LooseTileAlignment.py](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/LooseTileAlignment.py) – my tool for unconnected grid images.
-- [VignettingCorrection.py](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/VignettingCorrection.py) – calibration of 16-bit TIFF sequences.
-- [krpano](https://krpano.com/) – image preparation and interactive display.
-- [Gigapan](https://gigapan.com/) – further published panoramas.
-- [Hugin](https://hugin.sourceforge.io/) – free stitching software as a further reference.
+<details class="content-note"><summary>Current workstation and storage</summary>
+
+The current processing workstation uses an **Intel Core i9-13900**, **ASUS ProArt Z790-Creator**, **64 GB RAM** and an **NVIDIA GeForce RTX 3090**. The CPU handles general processing, while RAM holds large image data sets. The GPU supports suitable operations such as DeepPRIME and GPU-accelerated stitching.
+
+RAM capacity, SSD throughput and GPU support all affect processing time. Once the finished panorama has been checked, intermediate TIFF files can be removed if the RAW files have been retained.
+
+[Processing times for earlier projects in the archive](archive/#workstation-and-documented-processing-times)
+
+</details>
+
+<details class="content-note"><summary>Software, scripts and references</summary>
+
+- [PTGui](https://ptgui.com/) and its [user forum](https://groups.google.com/g/ptgui) for alignment and stitching.
+- [Seamless Image Stitching in the Gradient Domain](https://people.csail.mit.edu/alevin/papers/eccv04-blending.pdf) by Levin et al. on optimising transitions between frames in the gradient domain (PDF).
+- [Hugin](https://hugin.sourceforge.io/) as an alternative stitching application.
+- [LooseTileAlignment.py](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/LooseTileAlignment.py) for grid images without control points.
+- [VignettingCorrection.py](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/VignettingCorrection.py) for calibrating 16-bit TIFF sequences.
+- [krpano Viewer](https://krpano.com/) for interactive display and [Gigapan](https://gigapan.com/) for more panoramas.
+- [Three zoom levels from Herzogstand](../panorama-system/#herzogstand-zoom) for another example.
+
+</details>
+
+[Earlier cameras, software versions and processing times in the workflow archive →](archive/)

@@ -2,7 +2,7 @@
 
 Thomas Naiser, Tom’s Pixel Labs, is responsible for this personal website. For privacy enquiries and to exercise your rights, please use the [contact page](../contact/), which displays my email address as a clickable image.
 
-Last updated: 4 November 2026.
+Last updated: 13 December 2026.
 
 ## Visiting the website
 
@@ -42,7 +42,11 @@ Opening an interactive panorama loads the original viewer from Amazon CloudFront
 
 Provider information: [Amazon Web Services](https://aws.amazon.com/privacy/) and [Gigapan](https://www.gigapan.com/). These external services may process data outside the EU. Statistics settings control Google Analytics only; they do not control a panorama viewer that you open.
 
-YouTube videos and other external offers are provided as links. Displaying the links does not embed a YouTube player. Your browser connects to the respective service when you follow a link.
+## YouTube videos
+
+For recordings of the panorama head and the ISS, selecting “Load YouTube video” loads an external player from youtube-nocookie.com. YouTube then receives connection data such as the IP address and browser information. Data may be processed outside the EU. “Close player” removes the embed. This choice applies only to the selected video and is not saved.
+
+Direct YouTube links open the external site. Video playback is independent of the optional analytics settings. See [Google’s privacy policy](https://policies.google.com/privacy?hl=en).
 
 ## Email contact
 

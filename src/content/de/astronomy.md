@@ -1,6 +1,6 @@
-## Planeten mit Webcam und Dobson
+## Planetenaufnahmen am Dobson-Teleskop
 
-Für meine frühen Planetenaufnahmen verwendete ich ein **10-Zoll-Dobson-Teleskop mit 3×-Barlowlinse** und eine unmodifizierte Philips ToUCam. Später kam eine Quickcam 9000 hinzu. Die Bilder auf dieser Seite stammen aus dieser Zeit.
+Die Planetenaufnahmen entstanden an einem **10-Zoll-Dobson mit 3×-Barlowlinse**. Als Kamera diente zunächst eine unmodifizierte Philips ToUCam, später eine Quickcam 9000.
 
 <figure><img src="/images/articles/astronomy/00.webp" alt="Jupiter mit Wolkenbändern" loading="lazy"/><figcaption>Jupiter, aufgenommen mit Webcam am Dobson.</figcaption></figure>
 <figure><img src="/images/articles/astronomy/01.webp" alt="Weitere Jupiteraufnahme" loading="lazy"/><figcaption>Eine weitere Ansicht des Jupiter.</figcaption></figure>
@@ -9,20 +9,20 @@ Für meine frühen Planetenaufnahmen verwendete ich ein **10-Zoll-Dobson-Telesko
 <figure><img src="/images/articles/astronomy/04.webp" alt="Mars mit sichtbaren Polkappen" loading="lazy"/><figcaption>Mars; die Polkappen sind erkennbar.</figcaption></figure>
 <figure><img src="/images/articles/astronomy/05.webp" alt="Saturn mit Ringsystem" loading="lazy"/><figcaption>Saturn und sein Ringsystem.</figcaption></figure>
 
-## Die ISS von Hand verfolgen
+## Manuelle Nachführung der ISS
 
-Die ISS-Serie entstand mit Philips ToUCam am 10-Zoll-Dobson. Ich folgte der ISS **von Hand und orientierte mich dabei am Sucherfernrohr**. Die Raumstation in etwa 400 km Höhe zu verfolgen, veranschaulichte ich damals mit einer sehr schnell laufenden kleinen Ameise am anderen Ende eines Wohnzimmers: Trotz ihrer tatsächlichen Größe erscheint sie am Himmel winzig und bewegt sich schnell.
+Für die Bildfolge der Internationalen Raumstation kam die Philips ToUCam am 10-Zoll-Dobson zum Einsatz. Die ISS bewegt sich in rund 400 km Höhe und durchquert das enge Gesichtsfeld des Teleskops rasch. Die **Nachführung erfolgte von Hand über das Sucherfernrohr**.
 
 <figure><img src="/images/articles/astronomy/06.webp" alt="Serie von ISS-Bildern mit unterschiedlich sichtbaren Solarpaneelen" loading="lazy"/><figcaption>Bildfolge eines Überflugs der Internationalen Raumstation.</figcaption></figure>
 
-<div class="video-callout"><div><span class="eyebrow">ISS / VIDEO</span><h3>Die Raumstation im bewegten Bild</h3><p>Mein Video „ISSvideo020608“ zeigt den Überflug vom 2. Juni 2008. Das Teleskop wird von Hand nachgeführt.</p></div><a class="button primary" href="https://www.youtube.com/watch?v=T7u88pwCMZ4" target="_blank" rel="noopener noreferrer">ISS-Video auf YouTube ansehen ↗</a></div>
+<div class="video-callout"><div><span class="eyebrow">ISS / VIDEO</span><h3>ISS-Überflug am 2. Juni 2008</h3><p>Videoaufnahme mit manuell nachgeführtem Dobson-Teleskop.</p></div><a class="text-link" href="https://www.youtube.com/watch?v=T7u88pwCMZ4" target="_blank" rel="noopener noreferrer">Auf YouTube ansehen ↗</a></div>
 <figure><img src="/images/articles/astronomy/07.webp" alt="Fotomontage von Mond und Planeten im Größenvergleich" loading="lazy"/><figcaption>Fotomontage zum Vergleich der scheinbaren Größen von Mond und Planeten; keine gemeinsame Aufnahme.</figcaption></figure>
 
-Zum Projekt gehören außerdem drei ältere AVI-Videos: der Überflug der Discovery (STS-124) am **1. Juni 2008**, ein ISS-Überflug am **1. Juni 2008** sowie die ISS mit Discovery am **2. Juni 2008**. Die drei Originalvideos findest du am Ende dieser Seite.
+Drei weitere [Originalvideos](#originalvideos) dokumentieren die Überflüge der Discovery (STS-124) und der ISS vom **1. Juni 2008** sowie den gemeinsamen Überflug vom **2. Juni 2008**.
 
 ## Deep Sky mit Watec 120N
 
-Für Live-Aufnahmen von Galaxien und Sternhaufen nutzte ich die **Watec 120N, auch Stellacam II genannt**, am Dobson. Die Bilder von M82 und M3 zeigen das Ergebnis. Bei M51 lässt sich der Einfluss der Nachführung direkt vergleichen.
+Die Aufnahmen der Galaxie M82 und des Kugelsternhaufens M3 entstanden mit einer **Watec 120N (Stellacam II)** am Dobson. Die Bildfolge von M51 zeigt den Einfluss der Nachführung auf die Abbildung.
 
 <figure><img src="/images/articles/astronomy/08.webp" alt="Galaxie M82 im Livebild" loading="lazy"/><figcaption>M82, Livebild mit Watec 120N.</figcaption></figure>
 <figure><img src="/images/articles/astronomy/09.webp" alt="Kugelsternhaufen M3" loading="lazy"/><figcaption>M3, Livebild mit Watec 120N.</figcaption></figure>
@@ -36,7 +36,6 @@ Für meinen **10-Zoll-Dobson des Typs Galaxy D10** baute ich in weniger als eine
 <figure><img src="/images/articles/astronomy/12.webp" alt="Nachgeführtes Rohbild der Whirlpool-Galaxie M51" loading="lazy"/><figcaption>M51 mit Nachführung, Watec-Rohbild: maximale Verstärkung, 256 integrierte Frames. Der Septemberhimmel war noch relativ hell; zahlreiche Hotpixel sind sichtbar.</figcaption></figure>
 <figure><img src="/images/articles/astronomy/13.webp" alt="Spiralgalaxie M101" loading="lazy"/><figcaption>Spiralgalaxie M101.</figcaption></figure>
 <figure><img src="/images/articles/astronomy/14.webp" alt="Kugelsternhaufen M13" loading="lazy"/><figcaption>Kugelsternhaufen M13.</figcaption></figure>
-
 
 ### Originalvideos
 

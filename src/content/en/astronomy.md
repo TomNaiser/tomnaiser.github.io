@@ -1,6 +1,6 @@
 ## Planets with a webcam and Dobsonian
 
-My early planetary images used a **10-inch Dobsonian telescope, 3× Barlow lens and unmodified Philips ToUCam**. I later also used a Quickcam 9000. These photographs and equipment notes document that earlier project.
+The planetary images were recorded through a **10-inch Dobsonian with a 3× Barlow lens**, initially using an unmodified Philips ToUCam and later a Quickcam 9000.
 
 <figure><img src="/images/articles/astronomy/00.webp" alt="Jupiter with cloud bands" loading="lazy"/><figcaption>Jupiter, imaged with a webcam on the Dobsonian.</figcaption></figure>
 <figure><img src="/images/articles/astronomy/01.webp" alt="Another Jupiter image" loading="lazy"/><figcaption>Another view of Jupiter.</figcaption></figure>
@@ -11,11 +11,11 @@ My early planetary images used a **10-inch Dobsonian telescope, 3× Barlow lens 
 
 ## Tracking the ISS by hand
 
-The ISS series used a Philips ToUCam on the 10-inch Dobsonian, **tracked by hand using the finder**. I compared seeing the station at roughly 400 km altitude with watching a small ant scurrying very quickly at the far end of a living room: a tiny apparent target moving quickly across the sky.
+The ISS sequence was recorded with a Philips ToUCam on a 10-inch Dobsonian. At an altitude of approximately 400 km, the station crosses the narrow field of view rapidly. The telescope was **tracked manually using the finder scope**.
 
 <figure><img src="/images/articles/astronomy/06.webp" alt="Sequence of ISS images" loading="lazy"/><figcaption>Images from an overhead pass of the International Space Station.</figcaption></figure>
 
-<div class="video-callout"><div><span class="eyebrow">ISS / VIDEO</span><h3>The station in motion</h3><p>My video “ISSvideo020608” shows the pass on 2 June 2008, with the telescope tracked by hand.</p></div><a class="button primary" href="https://www.youtube.com/watch?v=T7u88pwCMZ4" target="_blank" rel="noopener noreferrer">Watch the ISS video on YouTube ↗</a></div>
+<div class="video-callout"><div><span class="eyebrow">ISS / VIDEO</span><h3>ISS pass on 2 June 2008</h3><p>Video recorded through a manually tracked Dobsonian telescope.</p></div><a class="text-link" href="https://www.youtube.com/watch?v=T7u88pwCMZ4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
 <figure><img src="/images/articles/astronomy/07.webp" alt="Montage comparing the Moon and planets" loading="lazy"/><figcaption>A montage comparing apparent sizes, not a single exposure.</figcaption></figure>
 
 Three historical AVI videos document Discovery STS-124 on **1 June 2008**, an ISS pass on **1 June 2008**, and the ISS with Discovery on **2 June 2008**. The videos remain separate external files; the photographs and description are available locally here.
@@ -36,7 +36,6 @@ I built an equatorial platform for my **Galaxy D10 Dobsonian** in less than a we
 <figure><img src="/images/articles/astronomy/12.webp" alt="Tracked raw image of M51" loading="lazy"/><figcaption>Tracked M51, raw Watec image: maximum gain, 256 integrated frames. September sky background was still bright, and many hot pixels remain visible.</figcaption></figure>
 <figure><img src="/images/articles/astronomy/13.webp" alt="Spiral galaxy M101" loading="lazy"/><figcaption>Spiral galaxy M101.</figcaption></figure>
 <figure><img src="/images/articles/astronomy/14.webp" alt="Globular cluster M13" loading="lazy"/><figcaption>Globular cluster M13.</figcaption></figure>
-
 
 ### Original videos
 

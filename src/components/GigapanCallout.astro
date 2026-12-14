@@ -5,6 +5,6 @@ const { lang } = Astro.props;
 const t = (de,en) => lang === 'de' ? de : en;
 ---
 <aside class="gigapan-callout">
-  <div><span class="eyebrow">{t('MEIN GIGAPAN-ARCHIV','MY GIGAPAN ARCHIVE')}</span><h2>{collection.items.length} {t('Panoramen auf Gigapan.','panoramas on Gigapan.')}</h2><p>{t('Durchsuche das Archiv nach Orten und Motiven, sortiere die Liste und öffne jede Aufnahme direkt bei Gigapan. Einige Bilder findest du auch in dieser Galerie.','Search the archive by place or subject, sort the list and open any image directly on Gigapan. Some images also appear in this gallery.')}</p></div>
+  <div><span class="eyebrow">{t('GIGAPAN-ARCHIV', 'GIGAPAN ARCHIVE')}</span><h2>{collection.items.length} {t('Panoramen auf Gigapan', 'panoramas on Gigapan')}</h2><p>{t('Das Verzeichnis lässt sich nach Orten und Motiven durchsuchen. Ein Teil der Aufnahmen ist auch in der Panorama-Galerie vertreten.', 'The archive is searchable by place and subject. Some images also appear in the panorama gallery.')}</p></div>
   <a class="button primary" href={href({kind:'gigapan'},lang)}>{t('Zur Gigapan-Sammlung','Browse the Gigapan collection')} <span>→</span></a>
 </aside>

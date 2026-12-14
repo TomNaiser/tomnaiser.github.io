@@ -1,238 +1,267 @@
-## Der Ablauf auf einen Blick
-
-Ein gutes Gigapixelpanorama beginnt mit sauber aufgenommenen Einzelbildern. Eine falsche Blende, verwackelte Aufnahmen oder eine während der Serie veränderte Belichtung lassen sich später oft nicht zufriedenstellend korrigieren. Deshalb kontrolliere ich den Aufbau und die Kamera, bevor ich Hunderte Bilder aufnehme.
-
-1. **Standort und Aufnahmefenster planen:** Aussicht, Zugang mit der schweren Ausrüstung, Wetter, Licht und Platz für andere Besucher berücksichtigen.
-2. **Aufnahmeziel und Aufbau wählen:** Landschaftsausschnitt oder sphärisches Panorama planen, Objektiv auswählen, Kamera ausbalancieren und Kopf nivellieren; bei nahem Vordergrund die parallaxenarme Drehung prüfen.
-3. **Kamera einstellen und testen:** Fokusziel und Schärfentiefe prüfen, passende Blende, Belichtungszeit und ISO wählen und die Einstellungen für die Serie festlegen.
-4. **Raster planen und aufnehmen:** Überlappung, Bildausschnitt und Zeitablauf prüfen; nach jeder Bewegung ausschwingen lassen.
-5. **RAW-Dateien entwickeln:** Mit DxO PhotoLab 9 entrauschen und konsistent als 16-Bit-TIFF ausgeben; die Vignettierungskorrektur folgt in PTGui Pro.
-6. **In PTGui zusammenfügen:** Positionsdaten übernehmen, mit „Align to Grid“ (Rasterausrichtung) ausrichten, Kontrollpunkte und Masken prüfen.
-7. **In PTGui korrigieren:** Horizont ausrichten, falsch platzierte Einzelbilder einordnen und bewegte oder an Bildnähten abgeschnittene Objekte mit dem Mask Tool behandeln.
-8. **Für das Web vorbereiten:** krpano-Kacheln erzeugen, Dateizahl und Kachelgröße prüfen und veröffentlichen.
-
-Im Folgenden beschreibe ich die einzelnen Schritte und meine Erfahrungen mit Aufnahme und Verarbeitung.
-
-Wie viel sich in einem Panorama entdecken lässt, zeigt der [Blick vom Herzogstand nach München – mit Innenstadt und Allianz Arena im Zoom](../panoramasystem/#herzogstand-zoom).
-
-## Vorbereitung
-
-[Zur Aufnahmevorbereitung: Standort, Objektiv und Kameracheck](../aufnahmevorbereitung/)
-
 ## 01 · Stativ und Panoramakopf ausrichten
 
-Zuerst richte ich **Stativ und Panoramakopf mit der Libelle horizontal** aus. Anschließend prüfe ich die tatsächliche Lage der Kamera. Die schwere Kombination aus Kamera und Teleobjektiv belastet den Kopf; die Mechanik gibt geringfügig nach, sodass die Kamera trotz nivellierter Basis etwas schief hängen kann.
+Beim Blick über das Fichtelgebirge liegt der Sendeturm auf dem Ochsenkopf weit hinten am Horizont. Das Teleobjektiv bildet die Plattformen des Turms detailreich ab, erfasst aber nur einen kleinen Teil der Landschaft. Um den gesamten Höhenzug mit derselben Detailtreue abzubilden, schwenkt der Panoramakopf die Kamera von Bild zu Bild.
 
-Ich kontrolliere deshalb den Horizont über den geplanten Schwenkbereich und die Lage der mittleren Bildreihe. Eine möglichst horizontale Schwenkbewegung erleichtert später die Rasterausrichtung mit **„Align to Grid“** in PTGui. Eine schlecht ausgerichtete Aufnahme kann dagegen ein gebogenes Panorama ergeben: Der Horizont verläuft dann wie eine Welle. Das lässt sich mit vertikalen Kontrollpunkten oder „Straighten“ nicht immer einfach korrigieren.
+Zuerst alle Befestigungen prüfen und den Panoramakopf mit der Libelle waagerecht ausrichten. Dann die Kamera mit dem montierten Objektiv auf dem [Einstellschlitten](../mechanik/) so verschieben, dass sie über den gesamten Neigebereich möglichst gut ausbalanciert ist. Das entlastet den Antrieb der Neigeachse.
 
-Kamera und Objektiv werden ausbalanciert, Befestigungen und Stativ auf festen Sitz geprüft. Auch bei sorgfältigem Aufbau bleiben eine geringe Durchbiegung, Wind und Ausschwingbewegungen zu berücksichtigen. Die [Mechanikbeschreibung](../mechanik/) zeigt die verstellbare Kameraaufnahme und den Aufbau.
+Unter der Last eines langen Teleobjektivs kann die Halterung etwas nachgeben. Deshalb den gesamten Ausschnitt einmal abschwenken und beobachten, ob die mittlere Bildreihe auf gleicher Höhe bleibt. Ein wellenförmiger Horizont lässt sich später in PTGui nur begrenzt korrigieren.
 
-### Warum ausbalancieren?
+<details class="content-note"><summary>Wenn nahe Gegenstände ins Bild ragen</summary>
 
-Eine kopflastige Kamera-Objektiv-Kombination erzeugt ein zusätzliches Drehmoment an der Neigeachse. Eine passende Position auf der Aufnahme entlastet den Antrieb und erleichtert reproduzierbare Bewegungen. Die Balance muss mit der tatsächlichen Ausrüstung und über den benötigten Neigebereich passen; eine stabile Stellung am Horizont allein genügt nicht.
+Bei einem Geländer oder einem Baum im Vordergrund kann sich die Lage zum Hintergrund beim Schwenken verändern. Für den Test ein nahes und ein fernes Detail zur Deckung bringen und die Kamera schwenken. Bei einer Kugelaufnahme auch die Neigeachse prüfen.
 
-### Wann ist der „Nodalpunkt“ wichtig?
-
-Gemeint ist hier die Drehung möglichst um die **Eintrittspupille des Objektivs**, sodass nahe und ferne Motive beim Schwenken nicht gegeneinander wandern. Dieser Parallaxenfehler ist besonders bei Innenräumen, nahem Vordergrund und sphärischen Aufnahmen mit nahen Objekten relevant. **Meiner Erfahrung nach ist die genaue Position bei weit entfernten Landschaftsmotiven unkritisch, solange keine nahen Objekte im Bild sind.**
-
-Ein praktischer Test nutzt ein nahes und ein fernes Motiv in Deckung: Beim Schwenken sollen sie möglichst nicht gegeneinander versetzt werden. Bei sphärischen Aufnahmen beide Drehachsen berücksichtigen. **Ausbalancieren und parallaxenarm drehen sind zwei verschiedene Anforderungen**, die sich am konkreten Kopf nicht immer zugleich ideal erfüllen lassen. [Die Hugin-Dokumentation erläutert Parallaxe beim Panoramaschwenk.](https://hugin.sourceforge.io/docs/manual/Parallax.html)
-
-## 02 · Kamera einstellen und Testbilder prüfen
-
-### Blende: Vignettierung schon bei der Aufnahme begrenzen
-
-Eine gleichmäßige Bildhelligkeit ist bei Panoramen entscheidend. Ein leichter Helligkeitsabfall in jedem Einzelbild kann im zusammengesetzten Himmel als wiederkehrendes Muster sichtbar werden. **Die Blende muss bereits bei der Aufnahme passen.** Ein Objektivprofil oder eine Kalibrierung ist kein Ersatz dafür, zu starke Vignettierung durch eine ungeeignete Blendeneinstellung zu vermeiden.
-
-Bei meinen 400-mm-Aufnahmen haben sich beispielsweise Blenden um **f/10 bis f/11 oder weiter abgeblendet** bewährt. Die genaue Einstellung hängt vom Objektiv ab. In früheren Versuchen waren bei f/8 noch störende Muster sichtbar. Auch beim Sigma 100–400 mm blieben selbst bei f/13 einige Prozent Helligkeitsabfall zu den Ecken. Deshalb prüfe ich Testbilder, Randbereiche und die geplante Überlappung, bevor die eigentliche Bildserie beginnt.
-
-Abblenden vergrößert auch die Schärfentiefe. Sehr starkes Abblenden kann allerdings durch Beugung feine Details kosten. Die beste Einstellung ist deshalb ein Kompromiss aus Schärfentiefe, Abbildungsleistung und Vignettierung der konkreten Kombination. [Nikon beschreibt den möglichen Auflösungsverlust durch Beugung.](https://onlinemanual.nikonimglib.com/faq/en/shooting_issues/images_not_sharp.html)
-
-### Belichtungszeit und ISO: scharfe Bilder haben Vorrang
-
-Aktuell bevorzuge ich bei langen Brennweiten **1/1000 s oder kürzer**, wenn Bewegung und Wind das erfordern. Dafür setze ich lieber den ISO-Wert höher. Das zusätzliche Rauschen lässt sich später mit **DxO PhotoLab und DeepPRIME** sehr gut reduzieren. Ein verwackeltes Einzelbild lässt sich auf diesem Weg nicht wieder scharf machen.
-
-Ich stelle die **Belichtung vor dem Start richtig ein und verändere sie während der gesamten Serie nicht**. Blende, Belichtungszeit und ISO bleiben fest; automatische Belichtungsanpassungen zwischen den Bildern würden den späteren Helligkeitsabgleich erschweren. Ein kurzer Test auf wichtige helle und dunkle Bildbereiche gehört deshalb vor die Aufnahme.
-
-### Worauf fokussieren? Schärfentiefe und Vordergrund
-
-Vor der Serie muss feststehen, **welcher Entfernungsbereich scharf sein soll**. Für eine reine Fernlandschaft dient ein geeignetes fernes Detail als Fokusziel. In einer vergrößerten Testaufnahme lässt sich prüfen, ob es tatsächlich scharf ist. Auf eine Unendlich-Markierung am Objektiv allein sollte man sich nicht verlassen.
-
-Ein scharfer Hintergrund garantiert keinen scharfen Vordergrund. Die nutzbare **Schärfentiefe**, auch Tiefenschärfe genannt, hängt unter anderem von Brennweite, Blende, Fokusentfernung und dem geforderten Detailmaßstab ab. Gerade im Gigapixelzoom können nahe Wiesen, Äste oder ein Geländer deutlich unscharf erscheinen. Vor dem Start entscheiden: den Vordergrund bewusst unscharf lassen, aus dem Bild nehmen oder Aufnahmeabstand, Blende und Fokusplanung anpassen. Bei sphärischen Panoramen mit nahen Objekten ist diese Frage besonders wichtig.
-
-Ich stelle zunächst mit **Autofokus** scharf und schalte anschließend auf **manuellen Fokus** um. Dieser Fokus-Lock verhindert, dass die Kamera während der Bildserie neu fokussiert. Den wichtigen Entfernungsbereich und gegebenenfalls den Vordergrund prüfe ich vor der großen Serie. **Bei der Entwicklung bleibt nur wenig Spielraum für eine Schärfekorrektur; ein falsch gesetzter Fokus lässt sich damit kaum retten.** Die Bilder speichere ich als **RAW**, um Reserven für die Entwicklung und feine Helligkeitsverläufe zu erhalten. Die **Sony A7R V liefert 14-Bit-RAW-Daten**; bei Serienbildern mit dem RAW-Dateityp „Compressed“ sind es 12 Bit. [Sony dokumentiert die Bittiefe und diese Ausnahme im Handbuch.](https://helpguide.sony.net/ilc/2230/v1/en/print.pdf)
-
-### Silent Shutter für lange Bildserien
-
-Ich verwende durchgehend **Silent Shutter, also den vollständig elektronischen Verschluss**, um die mechanische Verschlusseinheit bei den vielen Einzelaufnahmen zu schonen.
-
-Das zeilenweise Auslesen kann bei Bewegung weiterhin Rolling-Shutter-Verzerrungen verursachen. Kurze Belichtungszeiten verhindern diesen Effekt nicht grundsätzlich; die Mechanik muss deshalb vor jeder Aufnahme zur Ruhe kommen. Unter flackerndem Kunstlicht können außerdem Helligkeitsbänder entstehen. Diese Einschränkungen beschreibt auch [Sony für Silent Shooting](https://www.sony.com/electronics/support/e-mount-body-ilce-1-series/ilce-1/articles/00122352).
-
-**Aufnahmebeispiel aus 2023:** Sony A7R II mit Minolta AF 100–400 mm F4.5–6.7 APO, 400 mm, f/11, 1/400 s und ISO 100–200; mit DeepPRIME waren auch ISO 500 brauchbar. Bei damaligen Versuchen hatte ich Helligkeitsverläufe beobachtet und Zeiten kürzer als ungefähr **1/600 s** vermieden. Diese Beobachtung gilt für die damaligen Aufnahmen. Heute nutze ich die A7R V und bevorzuge unter passenden Bedingungen 1/1000 s oder kürzer.
-
-## 03 · Raster planen und die Bildserie aufnehmen
-
-Ich stimme Bildwinkel, Brennweite, Abdeckung und Überlappung aufeinander ab. Meist plane ich **30–40 % Überlappung**. Sie hilft bei der späteren Ausrichtung und erlaubt es, problematische Bildränder beim Stitching weniger stark zu verwenden. Das ersetzt die passende Blendeneinstellung nicht.
-
-Vorbeiziehende Wolken und ihre Schatten verändern die Helligkeit der Landschaft. [Die PTGui-Rasteransicht weiter unten](#ptgui-align-to-grid) zeigt die starken Helligkeitsunterschiede durch schnellziehende Wolken im Fichtelgebirge-Panorama. Eine große Serie kurz vor Sonnenuntergang kann ebenfalls starke Helligkeitsverläufe bekommen. Das geeignete Aufnahmefenster ist deshalb genauso wichtig wie ein korrekt eingestelltes Raster.
-
-Nach jeder Bewegung muss die Plattform zur Ruhe kommen, bevor die Kamera auslöst. Zusätzlich braucht die Kamera Zeit zum Speichern. In meinem früheren RAW-Aufbau begrenzte das die Geschwindigkeit auf etwa **2–3 Sekunden pro Bild**.
-
-### Settlingdauer und Überlappung gemeinsam testen
-
-Die **Settlingdauer** ist die Wartezeit nach dem Verstellen des Kopfes, in der die Mechanik ausschwingt. Sie hängt von Last, Bewegung, Aufbau und Wind ab. Eine kurze Belichtungszeit und ausreichendes Ausschwingen erfüllen unterschiedliche Aufgaben; sie ersetzen einander nicht pauschal. Die passende Wartezeit wird mit der tatsächlichen Kamera und dem Objektiv nach typischen Verfahrschritten geprüft.
-
-Die Überlappung muss **horizontal und vertikal** passen. Gemeinsame Motivteile helfen beim Ausrichten und lassen Spielraum für Bildränder, Masken und die Nahtführung. Eine kleine Probeserie, beispielsweise 2 × 2 Bilder, zeigt mehr als ein einzelnes Testfoto: Sind die Bilder nach der Bewegung scharf, passen Fokus und Schärfentiefe, und decken Nachbarbilder die Szene ohne Lücken ab?
-
-| Vor der großen Serie prüfen | Worauf es ankommt |
-| --- | --- |
-| Aufnahmeart und Objektiv | Gewünschte Abdeckung, Detailauflösung, Bildzahl und erreichbarer Schwenkbereich. |
-| Balance und Drehachsen | Reale Last, Kameraneigung und bei nahem Vordergrund der Nah-/Fern-Versatz. |
-| Fokus und Schärfentiefe | Wichtiges Motiv scharf; Umgang mit unscharfem Vordergrund bewusst festgelegt. |
-| Blende | Schärfentiefe, Randabbildung und Vignettierung gegen Beugung abwägen. |
-| Belichtungszeit und ISO | Scharfe Einzelbilder unter den tatsächlichen Bedingungen; konsistente Belichtung der Serie. |
-| Settlingdauer | Nach typischen Bewegungen ausreichend ruhige Kamera; Aufnahme- und Speicherzyklus berücksichtigen. |
-| Bildüberlappung | Horizontal und vertikal ausreichend gemeinsame Bildfläche; keine Lücken. |
-
-### Den Aufnahmeplan prüfen und starten
-
-In der Vorschau prüfe ich Kameraprofil, Bildausschnitt, Überlappung und die Wartezeiten zwischen den Aufnahmen. Dann übertrage ich den Plan und warte auf die Bestätigung vom Kopf. Erst mit Start beginnt die Serie. Während die Firmware die Kamera bewegt und auslöst, zeigt die App den Fortschritt und mögliche Warnungen.
-
-Android und Windows speichern den Aufnahmeverlauf und schreiben die Kamerapositionen als Papywizard-XML-Datei. Vor dem Export prüfe ich, ob alles gesichert ist. Nach einer Unterbrechung kontrolliere ich zuerst die Verbindung und die Referenzposition des Kopfes. Dann kann ich ab der betroffenen oder der vorherigen Spalte weitermachen. Bei sphärischen Aufnahmen bleiben die ursprünglichen Bänder erhalten. Auch diesen **Restauftrag – einen Plan nur für die noch fehlenden Positionen –** muss ich erst laden und danach starten.
-
-Den Ablauf beschreibe ich im [Beispiel zur Wiederaufnahme](../software/#beispiel-eine-unterbrochene-serie-fortsetzen). Auf der [Softwareseite stehen die gemeinsam geprüften Versionen](../software/#geprüfter-stand-und-passende-anleitungen) von Apps, Firmware und Motorprofil. Vor einer wichtigen Bildserie teste ich die Einstellungen mit meinem Aufbau. Der erneute Praxistest der Wiederaufnahme nach einem echten Fehler und die Prüfung auf dem Surface stehen noch aus.
-
-Die Steuerung zeichnet die gemessenen Kamerawinkel zu den Auslöseereignissen auf. Diese Daten helfen später bei der Anordnung in PTGui. Sie bestätigen jedoch nicht, dass die Kamera jede Datei gespeichert hat oder dass das Bild scharf ist. Vollständigkeit und Bildqualität werden anhand der tatsächlichen Kameradateien geprüft. Wird eine Spalte oder ein Band wiederholt, müssen die zusätzlichen Bilddateien beim Zusammenstellen des Projekts berücksichtigt werden.
-
-Früher habe ich lange mit den leichten Bridgekameras Lumix FZ28 und FZ200 gearbeitet. Sie bieten einen großen Zoombereich. Bei vergleichbarem Bildausschnitt und langer Brennweite kann Vollformat die benötigte Bildzahl und Aufnahmezeit reduzieren; zugleich steht in meinen Aufnahmen mehr Spielraum beim Rauschen zur Verfügung. Das muss ich bei der Planung berücksichtigen.
-
-## 04 · RAW-Dateien entwickeln
-
-Eine RAW-Datei enthält die weitgehend unverarbeiteten Messwerte des Kamerasensors. **Entwickeln** bedeutet, daraus ein nutzbares Farbbild zu berechnen: Farbwerte rekonstruieren, Weißabgleich und Helligkeitsverlauf festlegen, Rauschen reduzieren und geeignete optische Korrekturen anwenden. Anders als bei einem fertigen Kamera-JPEG kann ich diese Entscheidungen später erneut aus den RAW-Daten berechnen.
-
-Ich verwende **[DxO PhotoLab 9](https://www.dxo.com/dxo-photolab/)**. DeepPRIME hilft mir, die für kurze Belichtungszeiten bewusst erhöhten ISO-Werte zu nutzen, ohne zu viel Detail durch Rauschen zu verlieren. Alternativen sind etwa [Capture One](https://www.captureone.com/), Adobe Lightroom beziehungsweise Camera Raw sowie die freien RAW-Entwickler [darktable](https://www.darktable.org/) und [RawTherapee](https://rawtherapee.com/). Welche Ergebnisse passen, hängt auch von Kamera, Objektiv und den verwendeten Profilen ab.
-
-### Praxisbeispiel: Fichtelgebirge
-
-Am Beispiel meines [Fichtelgebirge-Panoramas](https://d1cq0fc6qm76ez.cloudfront.net/Fichtelgebirge011126/index.html) zeige ich die Bearbeitung von der RAW-Entwicklung bis zum fertigen Panorama. Die Detailansichten des Sendeturms auf dem Ochsenkopf veranschaulichen die Entwicklung in DxO PhotoLab 9; die anschließenden PTGui-Screenshots zeigen, wie die Einzelbilder ausgerichtet und zusammengefügt werden.
-
-<figure><img data-full-size="/images/articles/workflow/dxo-before-deepprime.webp" src="/images/articles/workflow/dxo-before-deepprime-preview.webp" alt="Sendeturm im Vergleich: links das RAW-Bild, rechts die DxO-PhotoLab-Vorschau mit ClearView und Kontrastverbesserung" width="1200" height="724" loading="lazy"/><figcaption>RAW-Entwicklung in DxO PhotoLab 9. Links: das RAW-Bild. Rechts: die PhotoLab-Vorschau mit ClearView, Kontrastverbesserung und weiteren Entwicklungseinstellungen. Zum Vergrößern anklicken.</figcaption></figure>
-
-<figure><img data-full-size="/images/articles/workflow/dxo-with-deepprime.webp" src="/images/articles/workflow/dxo-with-deepprime-preview.webp" alt="Detail des Sendeturms auf dem Ochsenkopf aus einem in DxO PhotoLab 9 fertig entwickelten TIFF-Bild mit DeepPRIME-XD3-Rauschminderung" width="621" height="1200" loading="lazy"/><figcaption>Detailansicht eines mit DxO PhotoLab 9 fertig entwickelten TIFF-Bildes. Dabei kam die KI-gestützte Rauschminderung DeepPRIME XD3 zum Einsatz. Der Ausschnitt und die Vergrößerung unterscheiden sich von der Abbildung davor. Zum Vergrößern anklicken.</figcaption></figure>
-
-### Kamera und Objektiv bestimmen die Korrekturen
-
-RAW-Entwicklung ist **kamera- und objektivspezifisch**: Sensorrauschen, Farbwiedergabe, Verzeichnung und Randschärfe sind keine universellen Eigenschaften. DxO vermisst Kamera-/Objektivkombinationen und bietet dafür passende [Optikmodule](https://userguides.dxo.com/photolab/en/overview/). Bei adaptierten oder nicht unterstützten Kombinationen muss ich die Verfügbarkeit prüfen; ein beliebiges Profil ist kein Ersatz für das richtige Objektiv.
-
-Ich entwickle die gesamte Serie mit abgestimmten Einstellungen und einheitlichem Weißabgleich. Die Vignettierung ließe sich bereits während der Entwicklung in DxO PhotoLab korrigieren. **Für meine Panoramen ist es aber besser, die Vignettierungskorrektur allein PTGui Pro zu überlassen.** Deshalb lasse ich sie in PhotoLab ausgeschaltet. Diese Reihenfolge vermeidet, dass zwei Programme den Helligkeitsabfall unabhängig voneinander korrigieren. Andere Korrekturen, etwa chromatische Aberrationen, behandle ich bei Bedarf in der Entwicklung.
-
-So erhält PTGui möglichst gleichmäßig entwickelte, entrauschte Einzelbilder. Das erleichtert Ausrichtung, Überblendung und Helligkeitsabgleich; eine verwackelte Aufnahme oder eine ungeeignete Blende wird dadurch nicht repariert.
-
-### Schärfe korrigieren: nur begrenzter Spielraum
-
-Eine leichte Schärfekorrektur beziehungsweise Nachschärfung kann den Schärfeeindruck verbessern. **Bei falsch gesetztem Fokus lässt sich in der Entwicklung aber nicht mehr viel retten.** Die gewünschte Fokusebene und eine ausreichende Schärfentiefe müssen bereits bei der Aufnahme passen. Deshalb steht die Fokusprüfung vor der Bildserie.
-
-### Dunstkorrektur vor dem Stapel testen
-
-**ClearView Plus, das Werkzeug zur Dunstkorrektur in DxO PhotoLab,** kann entfernte Details sichtbar machen, aber auch neue Helligkeitsverläufe in jedem Einzelbild erzeugen. Im Panorama erschienen sie in meinen Versuchen als wiederkehrende Muster im Himmel. Die üblichen Korrekturen in DxO PhotoLab oder PTGui entfernten sie nicht vollständig. Rund 40 % Überlappung und Randbeschnitt halfen teilweise. Deshalb teste ich eine starke Dunstkorrektur zunächst an einem repräsentativen Ausschnitt.
-
-### Ausgabe und Speicherbedarf
-
-Für PTGui exportiere ich **verlustfreie 16-Bit-TIFF-Dateien**. Die höhere Bittiefe bewahrt feine Helligkeitsverläufe für die weitere Bearbeitung und begrenzt **Banding**, also sichtbare Streifen durch abgestufte Helligkeitsverläufe. Aus einer etwa **41 MB** großen RAW-Datei wurden in meinem Beispiel ungefähr **214 MB** TIFF, also rund fünfmal so viel. Bei mehr als 500 Bildern ist das ein erheblicher Zwischenbestand.
-
-Die RAW-Dateien bleiben meine Grundlage für eine spätere Neuentwicklung. Entbehrliche TIFF-Zwischenstände entferne ich nach dem fertigen Panorama. In meinen Aufnahmen hatten chromatische Aberrationen mit der verwendeten Ausrüstung und den üblichen Einstellungen vergleichsweise wenig Einfluss.
-
-<span id="05--in-ptgui-ausrichten-und-stitchen"></span>
-
-## 05 · In PTGui ausrichten und zusammenfügen (stitchen)
-
-Die TIFF-Serie wird in PTGui geladen. **Papywizard-Positionsdaten** geben der Anordnung einen brauchbaren Ausgangspunkt. Bei ordentlich horizontal ausgerichtetem Panoramakopf funktioniert **„Align to Grid“** für die regelmäßige Rasteranordnung sehr gut — auch dort, wo Himmel oder unscharfer Vordergrund keine verlässlichen Kontrollpunkte liefern.
-
-Ist der Kopf schlecht ausgerichtet oder hängt die Kamera unter Last schief, kann der Horizont im Panorama eine Welle beschreiben. Die Korrektur mit vertikalen Kontrollpunkten und der Horizontausrichtung ist dann mitunter schwierig. Deshalb prüfe ich nicht nur die Libelle, sondern auch die tatsächliche Kameralage. Bewegte Wolken sind trotz ihrer sichtbaren Struktur schlechte Kontrollpunkt-Referenzen.
-
-<figure><img data-full-size="/images/articles/workflow/ptgui-before-alignment.webp" src="/images/articles/workflow/ptgui-before-alignment-preview.webp" alt="PTGui-Detailansicht mit versetzten Häusern und Bäumen vor der Ausrichtung" width="1200" height="728" loading="lazy"/><figcaption>Vor der Ausrichtung: An Häusern und Bäumen sind die gegeneinander versetzten Einzelbilder deutlich zu erkennen. Zum Vergrößern anklicken.</figcaption></figure>
-
-<figure id="ptgui-align-to-grid"><img data-full-size="/images/articles/workflow/ptgui-align-to-grid.webp" src="/images/articles/workflow/ptgui-align-to-grid-preview.webp" alt="PTGui-Gesamtansicht des Fichtelgebirges nach Align to Grid mit roten Einzelbildumrissen und starken Helligkeitsunterschieden durch Wolkenschatten" width="1200" height="197" loading="lazy"/><figcaption>Nach „Align to Grid“: Die Einzelbilder liegen im Aufnahmeraster. Die roten Umrisse zeigen ihre Anordnung. Schnellziehende Wolken und ihre Schatten haben während der Aufnahme starke Helligkeitsunterschiede verursacht. Zum Vergrößern anklicken.</figcaption></figure>
-
-Anschließend sucht PTGui in den **überlappenden Bildbereichen nach Kontrollpunkten (Control Points)**: übereinstimmenden Motivdetails in benachbarten Bildern. Im nachfolgenden **Optimierungsschritt** werden diese Kontrollpunkte verwendet, um die Bilder exakt zueinander auszurichten.
-
-### Rasteranordnung prüfen
-
-Nach der Optimierung prüfe ich die Anordnung der Einzelbilder über das gesamte Panorama. Die eingeblendeten Bildumrisse helfen dabei, Versatz und Abweichungen vom Aufnahmeraster zu erkennen.
-
-<figure><img data-full-size="/images/articles/workflow/ptgui-optimized.webp" src="/images/articles/workflow/ptgui-optimized-preview.webp" alt="Optimiertes Fichtelgebirge-Panorama in PTGui mit roten Einzelbildumrissen und transparenten Rändern" width="1200" height="185" loading="lazy"/><figcaption>Optimiertes Panorama mit eingeblendeten Einzelbildumrissen. Die Lage der Bilder lässt sich über die gesamte Aufnahme kontrollieren; Horizont und Helligkeitsverlauf werden danach geprüft. Zum Vergrößern anklicken.</figcaption></figure>
-
-### Horizont, Helligkeitsabgleich und Masken
-
-Mit **PTGui Pro 12** nutzte ich für den Horizont meist **vier bis acht vertikale Kontrollpunkte** oder „Straighten“ (Geraderichten). Die geometrisch richtige Anordnung unterstützt auch einen brauchbaren Helligkeitsabgleich. In den Exposure-/HDR-Einstellungen prüfe ich Exposure Fusion (Belichtungsfusion) und Tone Mapping (Abbildung des Tonwertumfangs); „Keep current“ (aktuelle Werte beibehalten) kann bereits passende Belichtungs-/Vignettierungswerte erhalten. Einzelne verbleibende Belichtungsabweichungen korrigiere ich nötigenfalls manuell.
-
-Bewegte Autos und Personen können Doppelkonturen oder Geisterbilder erzeugen. Auch ein am Rand eines Einzelbilds oder an einer Bildnaht abgeschnittenes Objekt lässt sich häufig mit dem **Mask Tool in PTGui Pro** korrigieren: Rot markiert auszuschließende Bereiche, Grün die gewünschten Bildteile. Dafür muss ein anderes Bild das Motiv passend enthalten beziehungsweise ausreichend Ersatzfläche bieten. [Das PTGui-Masking-Tutorial zeigt unter anderem eine an der Naht geteilte Person.](https://www.ptgui.com/examples/masktutorial.html)
-
-Fehlen Teile eines Objekts in sämtlichen Aufnahmen, kann die Maske sie nicht wiederherstellen. Dann kann beispielsweise ein anderer Beschnitt sinnvoll sein. Die Masken steuern die Auswahl vorhandener Bildinformationen.
-
-### Wenn noch Vignettierung übrig bleibt
-
-Die eigentliche Vignettierungskorrektur führe ich in **PTGui Pro** aus. Dabei prüfe ich den Helligkeitsabgleich und den verwendeten Randbeschnitt. Beim Sigma 100–400 mm war der Helligkeitsverlauf im Zentrum relativ flach und fiel in den Ecken stärker ab. In Versuchen mit PhotoLab 7 verbesserten ein passendes Profil und mehr Überlappung, von **25 auf 35 %**, das Ergebnis deutlich. Heute lasse ich die Vignettierungskorrektur bewusst bis PTGui ausgeschaltet; die frühere Profil-Erfahrung ist kein zweiter Korrekturschritt in meinem aktuellen Ablauf.
-
-Für die Kalibrierung kann eine Serie strukturloser Himmelsbilder mit **denselben Einstellungen und demselben Fokus** verwendet werden. Aus ihrem Mittelwert lässt sich ein zweidimensionales Helligkeitsprofil ableiten und auf die 16-Bit-TIFF-Serie anwenden. Mein Werkzeug [**VignettingCorrection.py**](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/VignettingCorrection.py) unterstützt das. Der Ansatz funktionierte in manchen Fällen gut, in anderen nicht. Eine ungeeignete Blende bei der Aufnahme lässt sich damit nicht zuverlässig nachträglich ausgleichen.
-
-<figure><img data-full-size="/images/articles/workflow/ptgui-horizon-vignetting.webp" src="/images/articles/workflow/ptgui-horizon-vignetting-preview.webp" alt="PTGui-Gesamtansicht nach Horizont- und Vignettierungskorrektur ohne rote Einzelbildumrisse" width="1200" height="161" loading="lazy"/><figcaption>Nach Horizont- und Vignettierungskorrektur: Gesamtansicht ohne die roten Einzelbildumrisse. Die Schachbrettflächen am Rand enthalten keine Bilddaten und werden beim endgültigen Beschnitt berücksichtigt. Zum Vergrößern anklicken.</figcaption></figure>
-
-## 06 · Das fertige Panorama prüfen
-
-Das Ergebnis der gezeigten Bearbeitung lässt sich im [Panorama](https://d1cq0fc6qm76ez.cloudfront.net/Fichtelgebirge011126/index.html) interaktiv erkunden und bis in die Details vergrößern.
-
-Vor der Veröffentlichung kontrolliere ich das Panorama auch in hoher Vergrößerung: Übergänge, Geisterbilder, unerwartete Lücken, Schärfe, Horizont und auffällige Helligkeitsmuster. Bewegte Objekte und problematische Überblendungen prüfe ich im Zusammenhang, nicht nur an einzelnen Kontrollpunkten.
-
-Konkret wird im PTGui-Projekt der **Horizont ausgerichtet**, die Lage falsch platzierter Einzelbilder korrigiert und die Auswahl problematischer Objekte mit Masken angepasst. Mit falsch platzierten „Kacheln“ sind hier die Quellbilder im Stitchingprojekt gemeint; die Webkacheln entstehen erst im folgenden Schritt. Die Schärfekontrolle zeigt, ob die Aufnahme gelungen ist. Sie ist kein nachträgliches Einstellen des Fokus in PTGui.
-
-## 07 · krpano-Kacheln erstellen und veröffentlichen
-
-**krpano** besteht aus Werkzeugen zur Aufbereitung und einem interaktiven Panorama-Viewer für den Browser. Ein Gigapixelbild lässt sich nicht sinnvoll wie ein gewöhnliches Foto vollständig auf einmal laden: Die Datei wäre sehr groß, und Speicherbedarf sowie Wartezeit würden das Betrachten erschweren.
-
-Deshalb zerlege ich das fertige Bild mit krpano in **kleine Bildkacheln und mehrere Auflösungsstufen**. In der Übersicht lädt der Viewer eine geringe Auflösung; beim Hineinzoomen nur die benötigten Kacheln des sichtbaren Ausschnitts. So können Besucher Details erkunden, ohne zuerst das gesamte Panorama herunterladen zu müssen. Die [krpano-Werkzeuge](https://krpano.com/docu/tools/) erzeugen die dafür nötige Struktur.
-
-Mit **MAKE PANO (MULTIRES)** erzeuge ich mehrere Auflösungsstufen. Der Viewer lädt später nur die für den aktuellen Bildausschnitt und Zoom nötigen Kacheln. Im früheren Vergleich erzeugte FLAT ungefähr **zehnmal mehr Dateien** als die gewählte MULTIRES-Verarbeitung.
-
-**Warum ich die Dateien zähle:** Viele kleine Dateien machen den Upload aufwendiger. Manche Hosting-Angebote begrenzen außerdem die Dateizahl. Deshalb prüfe ich vor dem Hochladen sowohl die Anzahl der Kacheln als auch ihren Speicherbedarf.
-
-Meine damalige Ausgabe bestand leicht aus **rund 30.000 Dateien**. Kleine **512-Pixel-Kacheln mit etwa 64 kB** erzeugten viel Verwaltungsaufwand; ich beobachtete beim Upload teilweise nur ungefähr **30 kB/s**. Mit **2048-Pixel-Kacheln**, über `multires.config` / `tilesize` eingestellt, sank die Dateizahl und der Upload lief besser.
-
-Die krpano-Ausgabe umfasst HTML, XML und JavaScript. Früher zusätzlich erzeugte Flash-Dateien gehören zur historischen Ausgabe und werden auf der heutigen Seite nicht benötigt. Die Kachelausgabe war kleiner als das große PSB. Die vollständigen Panoramen liegen weiterhin auf AWS/CloudFront; die Website zeigt zunächst eine lokale Vorschau und öffnet die interaktive Aufnahme auf Wunsch. Weitere Aufnahmen liegen auf Gigapan.
-
-### Panoramen auf dem Smartphone betrachten
-
-Auch auf dem Smartphone lädt der Viewer zunächst die Übersicht und beim Hineinzoomen die benötigten Detailkacheln. Mit einem Finger lässt sich der Ausschnitt verschieben, mit zwei Fingern zoomen. Bis neue Details erscheinen, kann je nach Verbindung ein Moment vergehen. Bei Darstellungsproblemen führt „Direkt öffnen“ zur Originalansicht; für mehr Platz lässt sich das Gerät ins Querformat drehen.
-
-<details class="content-note"><summary>Hintergrund: große Dateien erzeugen, öffnen und kacheln</summary>
-
-**PTGui kann PSB-Panoramen mit mehr als 300.000 Pixeln Kantenlänge erzeugen.** Die Grenze von **300.000 × 300.000 Pixeln** betrifft das Öffnen in Photoshop; sie ist keine allgemeine Ausgabegrenze von PTGui. [PTGui erklärt diesen Unterschied ausdrücklich.](https://www.ptgui.com/faq/)
-
-Für den nächsten Schritt zählt jedoch auch das Eingabeformat: Die aktuelle **krpano-Dokumentation nennt für PSB ebenfalls 300.000 × 300.000 Pixel**. Für größere Zwischenbilder kommen dort unter anderem **BigTIFF oder KRO** infrage. Die Kacheldarstellung und die Grenzen eines eingelesenen PSB sind also getrennte Fragen; ein größeres PTGui-PSB lässt sich nicht allein deshalb garantiert direkt in krpano verarbeiten. [Unterstützte krpano-Formate](https://krpano.com/docu/tools/).
-
-Auch bei TIFF und JPG unterscheiden sich Format und Programm: Klassisches TIFF ist auf ungefähr **4 GB** begrenzt, PTGui kann für größere Dateien auf **BigTIFF** wechseln. JPEG erlaubt bis **65.535 Pixel pro Kante**; manche Programme beschränken das Öffnen auf etwa **30.000 Pixel**. Für Gigapan habe ich ein zusammengefügtes, flaches **16-Bit-PSB mit PackBits-Kompression** verwendet.
+Für eine möglichst geringe [Parallaxe](https://hugin.sourceforge.io/docs/manual/Parallax.html) sollte die Kamera um die **Eintrittspupille des Objektivs** drehen. Diese Position, oft als „Nodalpunkt“ bezeichnet, kann von der mechanischen Balanceposition abweichen. Bei reinen Fernmotiven wie dem gegenüberliegenden Höhenzug spielt der Unterschied meist kaum eine Rolle.
 
 </details>
 
-## Rechner und dokumentierte Laufzeiten
+## 02 · Kamera einstellen und Testbilder prüfen
 
-Mein aktueller Bearbeitungsrechner verwendet einen **Intel Core i9-13900**, ein **ASUS ProArt Z790-Creator**, **64 GB RAM** und eine **NVIDIA GeForce RTX 3090**. Die CPU übernimmt große Teile der allgemeinen Verarbeitung; RAM hält umfangreiche Bilddaten vor. Die GPU unterstützt dafür geeignete Entwicklungsschritte wie DeepPRIME und GPU-beschleunigtes Stitching.
+### Schärfe am Motiv beurteilen
 
-Für die Bearbeitung großer Serien sind ausreichend Arbeitsspeicher, schnelle SSDs und eine geeignete GPU wichtig. Sie verkürzen Entwicklung, Laden und Stitching. Die wichtigste Voraussetzung bleibt trotzdem die korrekte Aufnahme: Ein anderer Rechner ersetzt weder Schärfe noch passende Blende und konstante Belichtung.
+Am Sendeturm lässt sich in der vergrößerten Testaufnahme prüfen, wie deutlich sich die Plattformen vom Himmel abheben. Nach dem Fokussieren per Autofokus den **Fokus auf manuell stellen**. So bleibt die Entfernung auch dann konstant, wenn die Kamera später nur Himmel erfasst.
 
-**Vorheriger Aufbau für die folgenden Erfahrungswerte:** Intel i7 der 9. Generation mit acht Kernen, Gigabyte Z390, **RTX 3090**, 64 GB DDR4-3000 und eine **1-TB-Samsung-970-Evo-M.2-SSD**. Das Laden Hunderter TIFFs mit jeweils ungefähr 200 MB dauerte auf diesem Aufbau weniger als eine Minute; auch die weitere Bearbeitung lief deutlich flüssiger.
+Soll auch der Vordergrund scharf erscheinen, braucht er ein eigenes Testbild. Reicht die Schärfentiefe nicht aus, kommen eine andere Fokusentfernung, eine kleinere Blendenöffnung oder ein anderer Standort infrage.
 
-Die folgenden älteren Projektmessungen zeigen die Größenordnung. Sie sind weder Messwerte des heutigen i9-Rechners noch ein direkter Hardwarevergleich:
+### Belichtung und Weißabgleich festlegen
 
-- **GTX 980:** 650 Bilder, 10 × 65, je 5304 × 7952 Pixel; ungefähr zwei Stunden. Ausgabe: 237.875 × 54.107 Pixel, PSB rund 31 GB.
-- **RTX 3090 und PTGui 12.13:** 395 Bilder mit je 5304 × 7952 Pixel; Ausgabe 227.230 × 23.426 Pixel in weniger als 20 Minuten.
+Die Kamera auf **RAW und den manuellen Modus M** einstellen. Die ISO-Automatik ausschalten und den **Weißabgleich für die gesamte Serie fixieren**. Dazu einen zur Beleuchtung passenden Weißabgleich wählen oder die Farbtemperatur von Hand einstellen. Ein automatischer Weißabgleich kann die Farbe des Himmels von Bild zu Bild verändern.
 
-## Werkzeuge und Quellen
+Bei 400 mm haben sich hier **f/10 bis f/11** als Ausgangspunkt bewährt. Abblenden vergrößert die Schärfentiefe und kann dunkle Bildecken reduzieren. Bei sehr kleinen Öffnungen kostet Beugung wiederum feine Details. Deshalb auch am Bildrand prüfen, wie viel Zeichnung erhalten bleibt.
 
-- [DxO PhotoLab 9](https://www.dxo.com/dxo-photolab/) – RAW-Entwicklung, Objektivkorrekturen und DeepPRIME-Rauschreduzierung.
-- [Capture One](https://www.captureone.com/) – alternative RAW-Entwicklung aus meinen früheren Versuchen.
-- [PTGui](https://ptgui.com/) und [Anwenderforum](https://groups.google.com/g/ptgui) – Stitching, Rasterausrichtung und Austausch zu konkreten Problemen.
-- [LooseTileAlignment.py](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/LooseTileAlignment.py) – mein Werkzeug für nicht verbundene Rasterbilder.
-- [VignettingCorrection.py](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/VignettingCorrection.py) – Kalibrierungsansatz für 16-Bit-TIFF.
-- [krpano](https://krpano.com/) – Aufbereitung und interaktive Darstellung.
-- [Gigapan](https://gigapan.com/) – weitere veröffentlichte Panoramen.
-- [Hugin](https://hugin.sourceforge.io/) – freie Stitching-Software als weiterführender Verweis.
+<figure><img src="/images/articles/workflow/vignetting-de.webp" alt="Oben bilden die dunklen Ecken der Einzelbilder ein regelmäßiges Muster über dem See. Unten ist die Helligkeit nach der Korrektur gleichmäßiger." width="2040" height="960" loading="lazy" decoding="async"/><figcaption>Die Vignettierung ist hier zur Veranschaulichung verstärkt. Besonders auf gleichmäßigen Flächen wie Wasser und Himmel fallen die dunklen Übergänge auf. <span class="illustration-credit">KI-generiertes Landschaftsmotiv</span></figcaption></figure>
+
+Bei Wind und Bewegung sind mit langen Brennweiten **1/1000 s oder kürzer** sinnvoll. Falls nötig, den ISO-Wert anheben. DeepPRIME kann das zusätzliche Rauschen später reduzieren. Verwackelte Details lassen sich bei der RAW-Entwicklung kaum zurückgewinnen.
+
+Mit denselben Einstellungen die hellsten und dunkelsten Partien des Schwenkbereichs aufnehmen. Im Histogramm und mit der Überbelichtungswarnung prüfen, ob helle Wolken und sonnenbeschienene Flächen noch Zeichnung haben. Bei wechselnder Bewölkung auch einen Moment mit voller Sonne abwarten. Die Belichtung vor dem Start anpassen und **Blende, Belichtungszeit und ISO** danach konstant halten.
+
+<details class="content-note"><summary>Elektronischer Verschluss und RAW-Bittiefe der Sony A7R V</summary>
+
+Der vollelektronische Verschluss (Silent Shutter) schont bei langen Serien die Mechanik. Durch das zeilenweise Auslesen können sich bewegte Motive verzerren. Auch bei kurzer Belichtungszeit muss der Kopf vor jeder Auslösung zur Ruhe kommen. Unter flackerndem Kunstlicht können Helligkeitsbänder entstehen.
+
+Die Sony A7R V liefert 14-Bit-RAW-Daten. Bei Serienaufnahmen mit dem RAW-Dateityp „Compressed“ reduziert sich die Bittiefe auf 12 Bit.
+
+[Frühere Kameras und Aufnahmezeiten im Archiv](archiv/#kameras-und-aufnahmezeiten)
+
+</details>
+
+## 03 · Raster planen und die Bildserie aufnehmen
+
+### Das Raster bestimmt die spätere Ausrichtung
+
+Die Aufnahme möglichst als **orthogonales Raster** planen. In jeder Spalte fährt die Kamera dieselben Neigewinkel an. Von Spalte zu Spalte schwenkt der Kopf um einen festen Winkel weiter. Die Schrittweite darf je Achse unterschiedlich sein.
+
+Damit kann PTGui die Aufnahmen später mit **„Align to Grid“** anordnen. Entscheidend sind die Anzahl der Spalten und Zeilen, die Startecke und die Reihenfolge der Bilder. Im Modell wechselt die Aufnahmerichtung nach jeder Spalte.
+
+<div data-panorama-model></div>
+
+### Schwenkbereich und Belichtung prüfen
+
+Zuerst die mittlere Reihe von links nach rechts abfahren. Dabei kontrollieren, ob der Horizont links, in der Mitte und rechts auf gleicher Bildhöhe bleibt. Wandert er nach oben oder unten, den Kopf neu nivellieren und die Randpositionen erneut prüfen. Anschließend die hellsten Stellen im gesamten Raster auf Überbelichtung kontrollieren.
+
+Eine **Probeserie mit 2 × 2 Bildern** zeigt, ob die Schritte in beiden Achsen passen. Für diesen Aufbau haben sich **30–40 % Überlappung** bewährt. Die Pause vor dem Auslösen hängt von Objektivgewicht, Schrittweite und Wind ab.
+
+| Kontrolle | Entscheidung vor dem Start |
+| --- | --- |
+| Abdeckung | Sind die Bildränder und genügend Reserve für den Beschnitt erfasst? |
+| Überlappung | Enthalten benachbarte Aufnahmen seitlich und übereinander gemeinsame Details? |
+| Einschwingzeit | Bleiben feine Konturen auch direkt nach einem Schwenk oder einer Neigung scharf? |
+| Schärfe und Belichtung | Bleiben die Details scharf und die hellen Stellen in allen vier Bildern durchgezeichnet? |
+| Aufnahmefenster | Bleibt genug Zeit für Bewegung, Auslösung und Speicherung der vollständigen Serie? |
+
+### Wechselndes Licht und Aufnahmedauer
+
+Beim **„Blick ins Fichtelgebirge“** zogen die Wolken so schnell über die Landschaft, dass Teile der Baumreihe im Vordergrund von einer Aufnahme zur nächsten aus der Sonne in den Schatten gerieten. Die Helligkeitsunterschiede sind in der [Rasteransicht von PTGui](#ptgui-align-to-grid) besonders deutlich zu sehen.
+
+Wenn möglich, die Serie bei gleichmäßigem Licht aufnehmen. Kurz vor Sonnenuntergang kann sich die Helligkeit zwischen der ersten und der letzten Spalte erheblich ändern. Bei schnell ziehenden Wolken hilft vor allem, **das gesamte Panorama in möglichst kurzer Zeit aufzunehmen**. Je weniger Zeit zwischen benachbarten Aufnahmen vergeht, desto weniger weit wandert der Schatten.
+
+Das Entwicklungsziel für den Panoramakopf ist **ein Bild pro Sekunde**. Bei 500 Bildern würde die Aufnahme damit rund 8 Minuten und 20 Sekunden dauern. In jeder Sekunde muss der Kopf die nächste Position erreichen und vor dem Auslösen zur Ruhe kommen. Um die Einschwingzeit zu verkürzen, soll die Hardware der Servosteuerung als Nächstes für eine **Kaskadenregelung** ausgelegt werden.
+
+### Die Serie aufnehmen und sichern
+
+In der App Kameraprofil, Bildausschnitt und Wartezeiten prüfen. Den Aufnahmeplan an den Kopf übertragen und nach der Bestätigung die Serie starten. Während der Aufnahme zeigt die App den Fortschritt und mögliche Warnungen. Android und Windows protokollieren die gemessenen Winkel in einer **Papywizard-XML-Datei**.
+
+Nach der Aufnahme die RAW-Dateien mit dem Protokoll abgleichen. Auch wenn das Protokoll vollständig ist, kann auf der Speicherkarte ein Bild fehlen. Wiederholte Spalten vor der Entwicklung eindeutig zuordnen, damit die Dateireihenfolge zum Raster passt.
+
+<details class="content-note"><summary>Eine unterbrochene Serie fortsetzen</summary>
+
+Nach einem Abbruch zuerst Verbindung und Referenzposition prüfen. Ein Restauftrag umfasst die ausstehenden Positionen ab der betroffenen oder der vorherigen Spalte. Bei sphärischen Aufnahmen bleibt die Bandeinteilung erhalten. Restauftrag übertragen, bestätigen lassen und separat starten.
+
+Das [Beispiel zur Wiederaufnahme](../software/#beispiel-eine-unterbrochene-serie-fortsetzen) und der [aktuelle Teststand](../software/#geprüfter-stand-und-passende-anleitungen) beschreiben die Grenzen der Funktion.
+
+</details>
+
+## 04 · RAW-Dateien entwickeln
+
+### Vom RAW-Bild zum Detail am Ochsenkopf
+
+In **[DxO PhotoLab 9](https://www.dxo.com/dxo-photolab/)** wird zunächst eine typische Aufnahme entwickelt. Am Sendeturm sind zwei Bereiche aufschlussreich. Die Streben und Plattformen zeigen, wie viele Details erhalten bleiben. Am gleichmäßigen Himmel lässt sich das Rauschen beurteilen. Die Rauschminderung mit DeepPRIME so abstimmen, dass die feinen Streben noch klar zu erkennen sind.
+
+[Direkt zu den PhotoLab-Einstellungen für die Serie ↓](#einstellungen-auf-die-serie-übertragen)
+
+<figure><img data-full-size="/images/articles/workflow/dxo-before-deepprime.webp" src="/images/articles/workflow/dxo-before-deepprime-preview.webp" alt="Sendeturm im Vergleich: links das RAW-Bild, rechts die DxO-PhotoLab-Vorschau mit ClearView Plus und Kontrastverbesserung" width="1200" height="724" loading="lazy"/><figcaption>RAW-Entwicklung in DxO PhotoLab 9. Links: das RAW-Bild. Rechts: die PhotoLab-Vorschau mit ClearView Plus, Kontrastverbesserung und weiteren Entwicklungseinstellungen.</figcaption></figure>
+
+<figure id="ochsenkopf-detail"><img data-full-size="/images/articles/workflow/dxo-with-deepprime.webp" src="/images/articles/workflow/dxo-with-deepprime-preview.webp" alt="Detail des Sendeturms auf dem Ochsenkopf aus einem in DxO PhotoLab 9 fertig entwickelten TIFF-Bild mit DeepPRIME-XD3-Rauschminderung" width="621" height="1200" loading="lazy"/><figcaption>Detailansicht eines mit DxO PhotoLab 9 fertig entwickelten TIFF-Bildes. Dabei kam die KI-gestützte Rauschminderung DeepPRIME XD3 zum Einsatz. Der Ausschnitt und die Vergrößerung unterscheiden sich von der Abbildung davor.</figcaption></figure>
+
+### Einstellungen auf die Serie übertragen
+
+Vor der Stapelverarbeitung mehrere benachbarte RAW-Dateien auswählen, möglichst mit Himmel und Landschaft im selben Bild. In **DxO PhotoLab 9** die Einstellungen an dieser kleinen Serie prüfen.
+
+| Einstellung in PhotoLab | Vorgehen für die Serie |
+| --- | --- |
+| [Optikmodul](https://userguides.dxo.com/photolab/en/overview/) | Die Zuordnung von Kamera und Objektiv prüfen, besonders bei adaptierten Objektiven. Farbsäume bei Bedarf über die Korrektur der chromatischen Aberration entfernen. |
+| Weißabgleich | Farbtemperatur und Farbton vom Referenzbild für die gesamte Serie übernehmen. |
+| Vignettierung | **In PhotoLab ausschalten.** Den Helligkeitsabfall zu den Bildecken erst in **PTGui Pro** für das gesamte Projekt korrigieren. |
+| ClearView Plus | Bei Dunst über den Höhenzügen in PhotoLab behutsam erhöhen, bis die Konturen klarer hervortreten. **Höchstens 25 %** für die gesamte Serie. |
+| Sensorflecken | Im gleichmäßigen Himmel nach dunklen Punkten suchen, die an derselben Stelle mehrerer Einzelbilder auftreten. Diese vor dem Export retuschieren. |
+
+<aside class="content-note"><strong>DxO ClearView Plus auf höchstens 25 % einstellen.</strong> Stärkere lokale Kontraste können die spätere Vignettierungskorrektur in PTGui beeinträchtigen. Die 25 % sind ein Erfahrungswert für diesen Workflow.</aside>
+
+Bei regelmäßig wiederkehrenden Helligkeitsverläufen im Himmel dieselben Bilder zum Vergleich mit ausgeschaltetem ClearView Plus entwickeln. Verschwinden die Muster, den Wert reduzieren oder die Funktion deaktiviert lassen. Erst danach die Einstellungen auf die übrigen Aufnahmen übertragen.
+
+Die Übergabe an PTGui erfolgt als **verlustfreies 16-Bit-TIFF**. Die hohe Bittiefe reduziert das Risiko sichtbarer Tonwertstufen (**Banding**) in gleichmäßigen Helligkeitsverläufen. Im Beispiel beanspruchte eine **41 MB** große RAW-Datei nach dem Export rund **214 MB**. Bei 500 Aufnahmen entspricht das etwa 107 GB für die TIFF-Serie.
+
+Die RAW-Dateien für eine spätere Neuentwicklung aufbewahren. Für das Stitching liegen die TIFF-Dateien jetzt in der Reihenfolge des Aufnahmeplans vor.
+
+<span id="05--in-ptgui-ausrichten-und-stitchen"></span>
+<span id="05--in-ptgui-ausrichten-und-zusammenfügen-stitchen"></span>
+
+## 05 · Stitching mit PTGui Pro
+
+Die Aufnahmegeometrie aus Schritt 03 entscheidet, wie die TIFF-Dateien ihre erste Position erhalten. Für die Grobausrichtung gilt folgende Rangfolge.
+
+1. **Align to Grid.** Bei regelmäßigen Aufnahmeserien ordnet PTGui die Bilder nach Spalten, Zeilen und Aufnahmerichtung an. Damit erhalten auch Bilder von strukturlosem Himmel zunächst eine Position im Raster.
+2. **Papywizard-XML als Alternative.** Bei unregelmäßiger Aufnahmegeometrie, etwa bei sphärischen Bändern mit unterschiedlicher Bildzahl, können die protokollierten Schwenk- und Neigewinkel die Ausgangspositionen liefern. Die Reihenfolge der Dateien muss mit dem Protokoll übereinstimmen.
+3. **Manuelle Positionierung als letzte Möglichkeit.** Wenn weder ein regelmäßiges Raster noch verwertbare Positionsdaten vorliegen, lassen sich die Einzelbilder im Panorama-Editor von Hand anordnen.
+
+<figure><img data-full-size="/images/articles/workflow/ptgui-before-alignment.webp" src="/images/articles/workflow/ptgui-before-alignment-preview.webp" alt="PTGui-Detailansicht mit versetzten Häusern und Bäumen vor der Ausrichtung" width="1200" height="728" loading="lazy"/><figcaption>Vor der Ausrichtung: An Häusern und Bäumen sind die gegeneinander versetzten Einzelbilder deutlich zu erkennen.</figcaption></figure>
+
+<figure id="ptgui-align-to-grid"><img data-full-size="/images/articles/workflow/ptgui-align-to-grid.webp" src="/images/articles/workflow/ptgui-align-to-grid-preview.webp" alt="PTGui-Raster mit roten Bildumrissen und abwechselnd hellen und dunklen Abschnitten der Baumreihe im Vordergrund" width="1200" height="197" loading="lazy"/><figcaption>Die roten Umrisse zeigen das Raster nach „Align to Grid“. Die Helligkeitssprünge zwischen benachbarten Aufnahmen fallen vor allem in der Baumreihe im Vordergrund auf. Solche Unterschiede durch wandernde Wolkenschatten lassen sich derzeit <a href="#helligkeitssprünge-durch-wolkenschatten-mindern">nur teilweise ausgleichen</a>.</figcaption></figure>
+
+### Überlappung und Kontrollpunkte
+
+Vor der Feinausrichtung müssen benachbarte Einzelbilder horizontal und vertikal ausreichend überlappen. Im Panorama-Editor lässt sich die Anordnung korrigieren, sofern die Aufnahmen tatsächlich gemeinsame Motivbereiche enthalten. Fehlende Bildinhalte lassen sich durch Verschieben nicht ergänzen.
+
+Erst danach sucht **PTGui** zwischen den überlappenden Bildern nach **Kontrollpunkten (Control Points)**. Geeignet sind ortsfeste, eindeutig identifizierbare Details wie Gebäudeecken. Bewegte Wolken können die Ausrichtung verfälschen. Nach der Prüfung der Punktpaare optimiert PTGui die Bildpositionen.
+
+<figure><img src="/images/articles/workflow/control-points-de.webp" alt="Zwei überlappende Aufnahmen mit drei nummerierten Punktpaaren am Kirchturm und an den Nachbargebäuden. Darunter das ausgerichtete Panorama." width="2040" height="960" loading="lazy" decoding="async"/><figcaption>Die grün umrandeten Bereiche zeigen die Überlappung. Gleiche Ziffern kennzeichnen dasselbe Motivdetail in beiden Aufnahmen. <span class="illustration-credit">KI-generiertes Landschaftsmotiv</span></figcaption></figure>
+
+### Bildlage, Horizont und Helligkeit prüfen
+
+Nach der Optimierung die Bildumrisse einblenden. Bei der Fichtelgebirge-Serie lohnt sich besonders der Blick entlang des Höhenzugs. Wo der Wald in gleichmäßigen Himmel übergeht, fehlen häufig markante Punkte für die automatische Ausrichtung.
+
+<figure><img data-full-size="/images/articles/workflow/ptgui-optimized.webp" src="/images/articles/workflow/ptgui-optimized-preview.webp" alt="Optimiertes Fichtelgebirge-Panorama in PTGui mit roten Einzelbildumrissen und transparenten Rändern" width="1200" height="185" loading="lazy"/><figcaption>Optimiertes Panorama mit eingeblendeten Einzelbildumrissen. Die Lage der Bilder lässt sich über die gesamte Aufnahme kontrollieren; Horizont und Helligkeitsverlauf werden danach geprüft.</figcaption></figure>
+
+Ist auf einem Bild nur ein schmaler Streifen des Höhenzugs zu sehen, die Kontrollpunkte an markanten Stellen von Hand ergänzen und erneut optimieren. Reine Himmelsbilder und unscharfe Vordergrundbilder ohne brauchbare Kontrollpunkte anhand des Rasters positionieren. Dabei kann [LooseTileAlignment.py](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/LooseTileAlignment.py) helfen. Schon ein falsch platziertes Himmelsbild kann den automatischen Helligkeitsabgleich verfälschen.
+
+Den Horizont mit **Straighten** oder mit etwa **vier bis acht vertikalen Kontrollpunkten** an tatsächlich senkrechten Kanten ausrichten. Anschließend die Belichtung und die Vignettierung in **PTGui Pro** abgleichen.
+
+### Belichtung und Vignettierung getrennt optimieren
+
+Wenn sich im Himmel noch die Ränder der Einzelbilder abzeichnen, hilft ein schrittweiser Abgleich im Bereich **Exposure/HDR**.
+
+1. Für die Vignettierung **Keep current** wählen und nur die Belichtung optimieren.
+2. Jetzt die Belichtung mit **Keep current** festhalten und die Vignettierung optimieren.
+3. Die Übergänge im Himmel und in der Landschaft vergleichen. Die beiden Schritte nur so lange wiederholen, wie sich das Ergebnis sichtbar verbessert.
+
+Bleiben dunkle Ecken sichtbar, bei ausreichender Überlappung die Ränder der **Quellbilder** in PTGui leicht beschneiden. Anschließend prüfen, ob alle Bildpaare noch genügend gemeinsame Fläche haben. Bei regelmäßigen Streifen auch die [ClearView-Plus-Einstellung in PhotoLab](#einstellungen-auf-die-serie-übertragen) prüfen.
+
+### Helligkeitssprünge durch Wolkenschatten mindern
+
+In PTGui lässt sich unter **Image Parameters** der **Exposure Offset** einzelner Aufnahmen von Hand anpassen. Das mildert die Helligkeitssprünge an den Bildnähten. Liegt aber nur ein Teil der Baumreihe im Schatten, hellt die Korrektur auch die sonnigen Partien und den Himmel auf. Große lokale Unterschiede lassen sich so nur begrenzt ausgleichen.
+
+<figure><img data-full-size="/images/articles/workflow/ptgui-horizon-vignetting.webp" src="/images/articles/workflow/ptgui-horizon-vignetting-preview.webp" alt="PTGui-Gesamtansicht nach Horizont- und Vignettierungskorrektur ohne rote Einzelbildumrisse" width="1200" height="161" loading="lazy"/><figcaption>Nach Horizont- und Vignettierungskorrektur: Gesamtansicht ohne die roten Einzelbildumrisse. Die Schachbrettflächen am Rand enthalten keine Bilddaten und werden beim endgültigen Beschnitt berücksichtigt.</figcaption></figure>
+
+### Ausblick auf eine lokale Beleuchtungskorrektur
+
+Wie präzise lässt sich die gewünschte Korrektur mit einem einfachen Prompt steuern?
+
+*„Entferne den Wolkenschatten auf der Baumreihe im Vordergrund. Gleiche die Helligkeit der beschatteten Bäume an die der benachbarten, sonnenbeschienenen Bäume an. Lass den Himmel und den Hintergrund unverändert.“*
+
+Ob das allein genügt, ist offen. Besonders vielversprechend erscheint die **Kombination aus KI-basierter Beleuchtungsanalyse und mathematischer Optimierung im Gradientenraum**.
+
+1. **Beleuchtung abschätzen.** Wo zwei Aufnahmen dieselben Bäume bei unterschiedlichem Licht zeigen, lässt sich direkt vergleichen, wie sich der Wolkenschatten auswirkt. Eine KI könnte daraus schätzen, welcher Anteil der Helligkeitsunterschiede auf die Beleuchtung zurückgeht und wo die Baumkronen von Natur aus dunkler sind.
+2. **Helligkeitsverlauf berechnen.** Im Gradientenraum geht es um die Helligkeitsunterschiede zwischen benachbarten Pixeln. Die Optimierung könnte den geschätzten Schattenverlauf abschwächen und zugleich die feinen Kontraste an Ästen und Blättern möglichst genau erhalten. Sonnenbeschienene Bereiche der Baumreihe würden als Referenz für die Helligkeit dienen.
+
+Der entscheidende Test wäre der Vergleich mit den Originalaufnahmen bei 100 % Vergrößerung. Bleiben die feinen Verzweigungen erhalten? In der Gesamtansicht müsste die Baumreihe zugleich über die Bildnähte hinweg gleichmäßig beleuchtet wirken. Dieser Ansatz ist eine Entwicklungsidee für künftige Panoramen.
+
+## 06 · Das fertige Panorama prüfen
+
+Zuerst die Gesamtansicht prüfen. Der Horizont soll durchgehend stimmig verlaufen. Die Schachbrettflächen am Rand müssen außerhalb des endgültigen Beschnitts liegen. Wiederkehrende dunkle Streifen fallen besonders im Himmel auf.
+
+Dann auf **100 %** vergrößern. Am Sendeturm die Konturen mit dem entwickelten Einzelbild aus Schritt 04 vergleichen. An Gebäudekanten und Baumkronen zeigen sich Versatz und Doppelkonturen besonders deutlich.
+
+| Befund | Korrektur im PTGui-Projekt |
+| --- | --- |
+| Eine Kante springt an der Naht | Überlappung und Kontrollpunkte des Bildpaars prüfen und erneut optimieren. |
+| Ein bewegtes Motiv erscheint doppelt | Mit dem Mask Tool die gewünschte Aufnahme grün und auszuschließende Bereiche rot markieren. |
+| Die Bildecken zeichnen sich als Muster ab | Vignettierung, Randbeschnitt und Überblendung gemeinsam prüfen. |
+| Die Baumreihe wird an einer Bildnaht abrupt dunkler | Den Exposure Offset der benachbarten Aufnahmen vergleichen. Beim Anpassen auch den Himmel im Blick behalten. |
+
+Fehlende Motivteile kann eine Maske nur dann ersetzen, wenn ein anderes Bild sie enthält. Nach der letzten Korrektur das Panorama in voller Auflösung ausgeben und die bearbeiteten Stellen im Export kontrollieren.
+
+## 07 · krpano-Kacheln erstellen und veröffentlichen
+
+### Von der Panoramadatei zu den Zoomstufen
+
+Das fertige Panorama aus PTGui möglichst mit **16 Bit pro Farbkanal** und auf eine Ebene reduziert ausgeben. Bei sehr breiten Panoramen vor dem Export die [Grenzen des Eingabeformats](#dateigrenzen) prüfen. Das Fichtelgebirge-Beispiel überschreitet mit 336.384 Pixeln Breite die PSB-Importgrenze der [krpano Tools](https://krpano.com/docu/tools/). Für solche Abmessungen kommen etwa BigTIFF oder KRO infrage.
+
+Vor der Umwandlung die folgenden Einstellungen prüfen. Anschließend die Panoramadatei auf **MAKE PANO (MULTIRES)** ziehen. Der Viewer lädt zunächst die Übersicht und beim Hineinzoomen nur die benötigten Kacheln.
+
+| Parameter | Einstellung und Wirkung |
+| --- | --- |
+| Vorlage | **MULTIRES** für mehrere Auflösungsstufen wählen. FLAT erzeugte im [früheren Vergleich](archiv/#kachelgrößen-und-übertragung) erheblich mehr Dateien. |
+| Konfiguration | In der aktiven Vorlage, etwa `templates/multires.config`, mit `multires=true` mehrere Auflösungsstufen aktivieren. |
+| Kachelgröße | `tilesize=2048` für Kacheln mit bis zu 2048 × 2048 Pixeln. Größere Kacheln reduzieren die Dateizahl, erfordern aber mehr Daten pro Abruf. |
+
+Die [veröffentlichte pano.xml](https://d1cq0fc6qm76ez.cloudfront.net/Fichtelgebirge011126/pano.xml) des Beispiels enthält **vier Auflösungsstufen** von **41.984 × 3.838** bis **336.384 × 30.738 Pixel**. Dort lässt sich die verwendete Kachelgröße nachprüfen. Um sie zu ändern, die Kacheln mit der geänderten Vorlage neu erzeugen.
+
+Die 2048 Pixel sind eine Entscheidung für dieses Projekt. Für die Darstellung im Browser empfiehlt die [krpano-Dokumentation](https://krpano.com/docu/tools/config/#tilesize) **512 Pixel**. Für ein neues Panorama lohnt sich ein Vergleich der Ladezeiten auf dem Smartphone mit dem Aufwand für den Upload.
+
+<figure><img src="/images/articles/workflow/multires-de.webp" alt="Drei Auflösungsstufen mit demselben markierten Ausschnitt. Auf der feinsten Stufe decken vier Kacheln die Ansicht um die Kirche ab." width="2040" height="960" loading="lazy" decoding="async"/><figcaption>Von Stufe zu Stufe verdoppelt sich hier die Pixelzahl je Achse. Für den markierten Ausschnitt benötigt der Viewer auf der feinsten Stufe vier der 48 Kacheln. <span class="illustration-credit">KI-generiertes Landschaftsmotiv</span></figcaption></figure>
+
+### Veröffentlichung auf Amazon S3
+
+Den gesamten Ausgabeordner mit HTML, XML, JavaScript und allen Kachelverzeichnissen unter Beibehaltung der Ordnerstruktur auf Amazon S3 übertragen. Die `index.html` über CloudFront öffnen. Anschließend die veröffentlichte Ansicht auf dem Rechner und auf dem Smartphone testen. Die Übersicht und die höchste Zoomstufe müssen sich auch an den Rändern lückenlos aufbauen.
+
+### Den Sendeturm im Panorama wiederfinden
+
+[Fichtelgebirge-Panorama öffnen ↗](https://d1cq0fc6qm76ez.cloudfront.net/Fichtelgebirge011126/index.html)
+
+Auf dem bewaldeten Höhenzug liegt der Ochsenkopf. Beim Hineinzoomen lassen sich die Plattformen des Sendeturms mit der [Detailaufnahme aus Schritt 04](#ochsenkopf-detail) vergleichen. Auf dem Smartphone verschiebt ein Finger den Ausschnitt, zwei Finger ändern die Vergrößerung.
+
+<details class="content-note"><summary id="dateigrenzen">Dateiformate und Grenzen bei großen Panoramen</summary>
+
+**300.000 Pixel sind keine allgemeine Obergrenze für die Panoramabreite.** Die höchste Auflösungsstufe des [Fichtelgebirges vom 18. Oktober 2025](../../panoramen/aufnahme/fichtelgebirge181025/) umfasst **373.248 × 21.296 Pixel**. Beim [Hochstaufen](../../panoramen/aufnahme/hochstaufenv20/) sind es **361.472 × 28.228 Pixel**. Beide Werte stammen aus den jeweiligen krpano-Konfigurationen. Das ursprüngliche Austauschformat geht daraus nicht hervor.
+
+- **PTGui und Photoshop.** Laut [PTGui-FAQ](https://ptgui.com/faq/) kann PTGui auch größere PSB-Dateien erzeugen. Photoshop akzeptiert bei PSB höchstens 300.000 Pixel je Achse. Bereits eine Breite von 310.000 Pixeln überschreitet diese Grenze, auch bei geringer Höhe.
+- **krpano Tools.** Die [Formatübersicht](https://krpano.com/docu/tools/) nennt für den PSB-Import ebenfalls 300.000 Pixel je Achse. Für **BigTIFF** und **KRO** ist dort keine entsprechende Grenze angegeben. Diese Angaben betreffen die Eingabedatei. Die Abmessungen des gekachelten Panoramas können darüber liegen.
+
+Auch bei TIFF und JPG unterscheiden sich Format und Programm: Klassisches TIFF ist auf ungefähr **4 GB** begrenzt, PTGui kann für größere Dateien auf **BigTIFF** wechseln. JPEG erlaubt bis **65.535 Pixel pro Kante**; manche Programme beschränken das Öffnen auf etwa **30.000 Pixel**. Für Gigapan wurden in PTGui **PSB**, **16 Bit**, **Compression → PackBits** und **Layers → Flattened** gewählt.
+
+</details>
+
+<details class="content-note"><summary>Aktueller Bearbeitungsrechner und Speicherbedarf</summary>
+
+Der aktuelle Bearbeitungsrechner ist mit einem **Intel Core i9-13900**, einem **ASUS ProArt Z790-Creator**, **64 GB RAM** und einer **NVIDIA GeForce RTX 3090** ausgestattet. Die GPU beschleunigt unter anderem die Rauschreduzierung mit DeepPRIME und das Stitching in PTGui.
+
+Bei der Verarbeitung großer Serien beeinflussen besonders der verfügbare Arbeitsspeicher, die SSD-Datenrate und die GPU-Unterstützung der jeweiligen Anwendung die Laufzeit.
+
+Die RAW-Dateien bilden die Grundlage einer späteren Neuentwicklung. Nach Abschluss und Kontrolle des Panoramas können entbehrliche TIFF-Zwischenstände entfernt werden.
+
+[Laufzeiten früherer Projekte im Archiv](archiv/#rechner-und-dokumentierte-laufzeiten)
+
+</details>
+
+<details class="content-note"><summary>Software, ergänzende Skripte und Quellen</summary>
+
+- [PTGui](https://ptgui.com/) und [Anwenderforum](https://groups.google.com/g/ptgui) für Fragen zur Ausrichtung und zum Stitching.
+- [Seamless Image Stitching in the Gradient Domain](https://people.csail.mit.edu/alevin/papers/eccv04-blending.pdf) von Levin et al. über die Optimierung von Bildübergängen im Gradientenraum (PDF, englisch).
+- [Hugin](https://hugin.sourceforge.io/) als weitere Software für das Stitching.
+- [LooseTileAlignment.py](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/LooseTileAlignment.py) zur Einordnung von Rasterbildern ohne Kontrollpunkte.
+- [VignettingCorrection.py](https://github.com/TomNaiser/Gigapixel-Tools/blob/main/VignettingCorrection.py) zur Kalibrierung von 16-Bit-TIFF-Dateien.
+- [krpano Viewer](https://krpano.com/) für die interaktive Darstellung und [Gigapan](https://gigapan.com/) für weitere Panoramen.
+- [Drei Zoomstufen vom Herzogstand](../panoramasystem/#herzogstand-zoom) als weiteres Beispiel.
+
+</details>
+
+[Frühere Kameras, Softwareversionen und Laufzeiten im Workflow-Archiv →](archiv/)
