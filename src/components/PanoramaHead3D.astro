@@ -1,0 +1,103 @@
+---
+import { basePath } from '../lib/routes.mjs';
+const { lang } = Astro.props;
+const t = (de, en) => lang === 'de' ? de : en;
+const frames = Array.from({length: 15}, (_, i) => {
+  const column = Math.floor(i / 3);
+  const row = column % 2 ? 2 - i % 3 : i % 3;
+  return { column, row, number: i + 1 };
+});
+---
+<section id="modell" class="head-model" aria-labelledby="model-title">
+  <span class="eyebrow">{t('3D-Modell · schematisch', '3D model · schematic')}</span>
+  <h3 id="model-title">{t('Wie der Panoramakopf das Raster abfährt', 'How the panorama head scans the grid')}</h3>
+  <p>{t('In der ersten Spalte neigt sich die Kamera von oben nach unten. Für die nächste Spalte schwenkt der gesamte Kopf zur Seite. Die Kamera beginnt dort unten und arbeitet sich nach oben vor.', 'The camera tilts down through the first column. The entire head then pans to the next column, where the camera starts at the bottom and tilts upwards.')}</p>
+  <div class="model-body">
+    <div>
+      <video controls playsinline preload="none" width="840" height="700"
+        poster={basePath('media/panorama-head.jpg')} src={basePath('media/panorama-head.mp4')}
+        aria-label={t('Animation der Schwenk- und Neigebewegungen', 'Animation of the pan and tilt movements')}></video>
+      <canvas hidden width="840" height="700" role="img"
+        aria-label={t('Drehbarer Panoramakopf mit seitlicher Neigeachse und Schwenkachse am Stativanschluss', 'Rotatable panorama head with a tilt axis on the side and a pan axis at the tripod mount')}></canvas>
+      <label class="orbit" hidden>{t('Ansicht drehen', 'Rotate view')}
+        <input type="range" min="-180" max="180" value="9"/>
+      </label>
+    </div>
+    <div class="sequence">
+      <div class="scan" role="group" aria-label={t('Aufnahmereihenfolge', 'Capture order')}
+        style={{backgroundImage: `url("${basePath('images/posters/Tegelberg_dehazed.webp')}")`}}>
+        {frames.map(({column, row, number}) => (
+          <button type="button" disabled style={{gridColumn: column + 1, gridRow: row + 1}}
+            aria-label={t(`Bild ${number} von 15 · Spalte ${column+1} · Zeile ${row+1}`, `Frame ${number} of 15 · Column ${column+1} · Row ${row+1}`)}>{number}</button>
+        ))}
+      </div>
+      <div class="playback" hidden>
+        <div class="position" role="status" aria-atomic="true"></div>
+        <div class="model-controls">
+          <button type="button" class="run" data-resume={t('Fortsetzen','Resume')} data-replay={t('Von vorn','Replay')}>{t('Serie starten', 'Play sequence')}</button>
+          <button type="button" class="step">{t('Weiter', 'Step')}</button>
+          <button type="button" class="reset">{t('Zurücksetzen', 'Reset')}</button>
+        </div>
+      </div>
+      <small>{t('Die Zahlen zeigen die Aufnahmereihenfolge. Die Überlappung benachbarter Bilder ist im Raster ausgeblendet.', 'Numbers indicate the capture order. The grid omits the overlap between adjacent frames.')}</small>
+    </div>
+  </div>
+</section>
+<script>
+  const model = document.querySelector<HTMLElement>('.head-model');
+  if (model) {
+    const observer = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      try {
+        const { activateHead } = await import('../lib/panorama-head.mjs');
+        activateHead(model);
+      } catch (error) {
+        console.warn('3D preview unavailable', error);
+      }
+    }, { rootMargin: '350px' });
+    observer.observe(model);
+  }
+</script>
+<style>
+  .head-model {
+    container-type:inline-size;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:clamp(15px,2.1vw,30px);
+    margin:34px 0 46px;
+    scroll-margin-top:22px;
+    color:var(--ink);
+    line-height:1.55;
+    min-width:0;
+  }
+  .head-model [hidden]{display:none}
+  .head-model .eyebrow{margin:0 0 10px;font-size:11px}
+  .head-model h3{margin:0 0 12px;font-size:clamp(22px,3.8cqi,32px);line-height:1.2}
+  .head-model p{margin:0 0 22px;max-width:79ch;font-size:15px;color:var(--muted)}
+  .model-body{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}
+  .model-body>*{min-width:0}
+  canvas,video{display:block;width:100%;height:auto;aspect-ratio:6/5;background:#131f25;border-radius:3px}
+  canvas{touch-action:pan-y pinch-zoom;cursor:grab}
+  canvas:active{cursor:grabbing}
+  .orbit{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:650;margin-top:8px}
+  .orbit input{flex:1;min-width:0;accent-color:var(--accent);height:34px;cursor:pointer}
+  .scan{display:grid;grid-template-columns:repeat(5,1fr);background-position:center;background-size:cover;background-color:#193039}
+  .scan button{height:clamp(44px,7cqi,80px);background:#091821bf;border:1px solid #fff9;color:white;font:600 16px var(--mono);text-shadow:0 1px 5px #000;opacity:1}
+  .scan button.taken{background:#071b253d}
+  .scan button[aria-pressed=true]{background:#d0ec93;color:#18231b;text-shadow:none}
+  button:enabled{cursor:pointer}
+  .scan button:enabled:is(:hover,:focus-visible){outline:3px solid white;outline-offset:-4px}
+  .position{margin:10px 0 14px;font-size:13px;font-weight:680}
+  .model-controls{display:flex;gap:7px;flex-wrap:wrap}
+  .model-controls button{flex:auto;min-height:44px;background:transparent;color:var(--ink);border:1px solid var(--muted);border-radius:3px;padding:8px;font:700 13px var(--font)}
+  .model-controls .run{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .model-controls button:hover{border-color:var(--accent);filter:brightness(1.09)}
+  small{display:block;font-size:12px;color:var(--muted);margin-top:14px}
+  @container (max-width: 650px){
+    .model-body{grid-template-columns:1fr;gap:14px;max-width:450px;margin:auto}
+    .head-model p{font-size:14px}
+    .model-controls button{font-size:12px;padding:6px}
+  }
+</style>

@@ -7,6 +7,8 @@ import aerialMedia from '../data/aerial-media.json';
 import printingMedia from '../data/printing-media.json';
 import PhotoNavigation from './PhotoNavigation.astro';
 import ProjectNavigation from './ProjectNavigation.astro';
+import PanoramaHead3D from './PanoramaHead3D.astro';
+import WorkflowNavigation from './WorkflowNavigation.astro';
 import Diagram from './Diagram.astro';
 const { lang, id } = Astro.props;
 const articles = import.meta.glob('../content/*/*.md', { eager: true });
@@ -22,11 +24,18 @@ const html = (await document.compiledContent())
     const fullSize = tag.match(/\bdata-full-size="([^"]+)"/)?.[1];
     return `<a class="article-image-link" href="${fullSize ? basePath(fullSize) : src}" target="_blank" rel="noopener noreferrer">${image}</a>`;
   });
+const [beforeModel, afterModel] = html.split('<div data-panorama-model></div>');
 ---
-{id === 'workflow' && <Diagram id="workflow" lang={lang}/>}
+{id === 'workflow' && <details class="workflow-overview" id={lang === 'de' ? 'der-ablauf-auf-einen-blick' : 'workflow-at-a-glance'}>
+  <summary>{lang === 'de' ? 'Den gesamten Ablauf als Diagramm ansehen' : 'View the entire workflow as a diagram'}</summary>
+  <Diagram id="workflow" lang={lang}/>
+</details>}
 <div class="article-layout detailed-article">
-  <aside class="article-aside"><span class="eyebrow">{lang === 'de' ? 'IN DIESEM ARTIKEL' : 'IN THIS ARTICLE'}</span>{headings.map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}{id === 'mechanics' && <a href="#entwicklung">{lang === 'de' ? 'Entwicklung als Diagramm' : 'Development diagram'}</a>}{id === 'software' && <a href="#diagram-software">{lang === 'de' ? 'Ablauf als Diagramm' : 'Workflow diagram'}</a>}{photoArticle ? <a href={href({kind:'photography'},lang)}>{lang === 'de' ? 'Alle Fotografie-Bereiche' : 'All photography collections'} →</a> : <><a href={href({kind:'projects'},lang)}>Hardware & Software ↗</a><a href={href({kind:'project',id:'workflow'},lang)}>Workflow ↗</a></>}</aside>
-  <article class="prose" set:html={html}/>
+  {id === 'workflow' ? <WorkflowNavigation lang={lang} headings={headings}/> : <aside class="article-aside"><span class="eyebrow">{lang === 'de' ? 'IN DIESEM ARTIKEL' : 'IN THIS ARTICLE'}</span>{afterModel !== undefined && <a href="#modell">{lang === 'de' ? 'Panoramakopf in 3D' : 'Panorama head in 3D'}</a>}{headings.map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}{id === 'mechanics' && <a href="#entwicklung">{lang === 'de' ? 'Entwicklung als Diagramm' : 'Development diagram'}</a>}{id === 'software' && <a href="#diagram-software">{lang === 'de' ? 'Ablauf als Diagramm' : 'Workflow diagram'}</a>}{photoArticle ? <a href={href({kind:'photography'},lang)}>{lang === 'de' ? 'Alle Fotografie-Bereiche' : 'All photography collections'} →</a> : <><a href={href({kind:'projects'},lang)}>Hardware & Software ↗</a><a href={href({kind:'project',id:'workflow'},lang)}>Workflow ↗</a></>}</aside>}
+  <article class="prose">
+    <Fragment set:html={beforeModel}/>
+    {afterModel !== undefined && <><PanoramaHead3D lang={lang}/><Fragment set:html={afterModel}/></>}
+  </article>
 </div>
 {id === 'software' && <Diagram id="software" lang={lang}/>}
 {id === 'mechanics' && <section id="entwicklung"><Diagram id="history" lang={lang}/></section>}

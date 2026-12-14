@@ -8,10 +8,10 @@ const items = [...collection.items].sort((a,b) => (b.date || '').localeCompare(a
 ---
 <section class="gigapan-browser" data-gigapan-browser data-lang={lang} data-count-label={t('Panoramen','panoramas')}>
   <div class="gigapan-controls">
-    <label>{t('Titel, Ort oder Stichwort','Title, place or keyword')}<input type="search" data-gigapan-search placeholder={t('z. B. München, Fichtelgebirge …','e.g. Munich, Fichtel Mountains …')}/></label>
+    <label>{t('Titel, Ort oder Stichwort','Title, place or keyword')}<input type="search" data-gigapan-search placeholder={t('z. B. Fichtelgebirge oder Ammersee', 'e.g. Fichtel Mountains or Ammersee')}/></label>
     <label>{t('Sortieren nach','Sort by')}<select data-gigapan-sort><option value="date-desc">{t('Neueste zuerst','Newest first')}</option><option value="date-asc">{t('Älteste zuerst','Oldest first')}</option><option value="title">{t('Titel A–Z','Title A–Z')}</option><option value="size">{t('Größte Auflösung','Highest resolution')}</option></select></label>
   </div>
-  <p class="archive-note">{t('Gpx steht für Gigapixel: eine Milliarde Bildpunkte. Die Originale bleiben als Archiv auf Gigapan erreichbar.','Gpx means gigapixels: one billion pixels. The originals remain available on Gigapan as an archive.')}</p>
+  <p class="archive-note">{t('Die Auflösung ist in Gigapixeln (Gpx) angegeben. Ein Gigapixel entspricht einer Milliarde Bildpunkten. Die Originalaufnahmen liegen auf Gigapan.', 'Resolution is given in gigapixels (Gpx). One gigapixel equals one billion pixels. The original images are hosted on Gigapan.')}</p>
   <div class="gigapan-results" aria-live="polite" data-gigapan-count>{items.length} {t('Panoramen','panoramas')}</div>
   <ol class="gigapan-list" data-gigapan-list>
     {items.map(item => <li data-gigapan-item data-title={displayTitle(item)} data-date={item.date || ''} data-size={item.gigapixels} data-search={`${displayTitle(item)} ${item.title} ${item.description} ${item.tags}`}>
@@ -20,7 +20,7 @@ const items = [...collection.items].sort((a,b) => (b.date || '').localeCompare(a
     </li>)}
   </ol>
   <nav class="gigapan-pagination" data-gigapan-pagination hidden aria-label={t('Seiten der Gigapan-Liste','Gigapan list pages')}><button class="button secondary" data-gigapan-previous>{t('Zurück','Previous')}</button><span data-gigapan-page></span><button class="button secondary" data-gigapan-next>{t('Weiter','Next')}</button></nav>
-  <noscript><p>{t('Ohne JavaScript werden alle Einträge angezeigt. Die Browser-Suche hilft beim Finden.','Without JavaScript, all entries are shown. Use your browser’s Find command to locate a panorama.')}</p></noscript>
+  <noscript><p>{t('Ohne JavaScript zeigt die Seite das vollständige Verzeichnis an. Die Suche ist über den Browser möglich.', 'Without JavaScript the full directory is available through the browser’s Find command.')}</p></noscript>
 </section>
 <script>
   const root = document.querySelector<HTMLElement>('[data-gigapan-browser]');

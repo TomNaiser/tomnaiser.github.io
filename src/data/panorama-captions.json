@@ -8,8 +8,8 @@
     "en": "Looking across the Bavarian Alpine foothills from Hochries, above Seitenalm. September 2024."
   },
   "Froettmanning16bit060222": {
-    "de": "München vom Fröttmaninger Berg im Februar 2022. Ein aufziehender Wintersturm sorgt für hervorragende Fernsicht. Böiger Wind und wenig Licht erschweren jedoch hochauflösende Panoramaaufnahmen. Fotografiert mit einer Sony A7R II und einem 400-mm-Sigma-Teleobjektiv bei 1/400 s, f/11 und ISO 500. Die Einzelbilder waren zunächst deutlich verrauscht. Bei der Nachbearbeitung mit DxO PhotoLab verbesserte die KI-basierte DeepPRIME-Rauschunterdrückung die Bildqualität erheblich.",
-    "en": "Munich from Fröttmaninger Berg in February 2022. An approaching winter storm brings exceptional visibility, while gusty wind and low light make high-resolution panorama photography difficult. Captured with a Sony A7R II and a 400 mm Sigma telephoto lens at 1/400 s, f/11 and ISO 500. The individual images were initially quite noisy; processing in DxO PhotoLab with AI-based DeepPRIME noise reduction substantially improved their quality."
+    "de": "Blick vom Fröttmaninger Berg auf München im Februar 2022. Bei außergewöhnlicher Fernsicht erschwerten Windböen und wenig Licht die Aufnahme. Die Einzelbilder entstanden mit einer Sony A7R II und einem Sigma-Teleobjektiv bei 400 mm, 1/400 s, f/11 und ISO 500. Die RAW-Entwicklung mit DxO PhotoLab und DeepPRIME reduzierte das deutlich sichtbare Bildrauschen.",
+    "en": "Munich from Fröttmaninger Berg in February 2022. Visibility was exceptional, but gusts and low light made capture difficult. The photographs were taken with a Sony A7R II and a Sigma telephoto lens at 400 mm, 1/400 s, f/11 and ISO 500. DeepPRIME in DxO PhotoLab substantially reduced the visible noise during RAW development."
   },
   "Buechelstein400mm290919_dehazed": {
     "de": "Ein weiterer Blick vom Büchelstein, aufgenommen etwas später und bei besserem Licht als die erste Aufnahme desselben Morgens. Nun ist auch die Zugspitze in 220 km Entfernung deutlicher zu erkennen. Das Kraftwerk Isar bei Landshut liegt fast 70 km entfernt. Für mehr Kontrast wurden die Bilder mit dem Neutralhazer-Tool bearbeitet, das den Dunst teilweise reduziert. Dabei verschob sich allerdings die Farbabstimmung: Der Himmel wirkt stellenweise etwas grün- oder blaustichig.",
@@ -28,8 +28,8 @@
     "en": "Germering seen from Puchheim in June 2019. A week after a storm with hailstones up to 6 cm across, the damage is still visible."
   },
   "Kreuzholzhausen_f400": {
-    "de": "Blick auf München und die Alpenkette von nahe Kreuzholzhausen, nordwestlich von München. Bemerkenswert sind die Luftspiegelungen im Bereich der Berge links sowie die zahlreichen Vogelschwärme auf ihrem Weg nach Südwesten. Oktober 2019.",
-    "en": "Munich and the Alpine skyline from near Kreuzholzhausen, northwest of Munich. Look for atmospheric mirages around the mountains on the left and the many flocks of birds heading southwest. October 2019."
+    "de": "München und die Alpenkette von Kreuzholzhausen aus, Oktober 2019. Links im Bild sind Luftspiegelungen im Bereich der Berge zu erkennen. Zahlreiche Vogelschwärme ziehen nach Südwesten.",
+    "en": "Munich and the Alpine skyline from Kreuzholzhausen in October 2019. Mirages are visible around the mountains on the left. Flocks of birds are migrating southwest."
   },
   "gigapan-208257": {
     "de": "Stadtpanorama von Augsburg. Die interaktive Aufnahme ist auf Gigapan veröffentlicht.",
@@ -42,5 +42,161 @@
   "gigapan-207566": {
     "de": "Blick vom Hirschberg in Richtung Raisting. Die interaktive Aufnahme ist auf Gigapan veröffentlicht.",
     "en": "Looking from Hirschberg towards Raisting. The interactive panorama is published on Gigapan."
+  },
+  "Hochries-Panorama1": {
+    "de": "Blick vom Gipfel des Hochries über das bayerische Alpenvorland im September 2024.",
+    "en": "The Bavarian Alpine foothills viewed from the summit of Hochries in September 2024."
+  },
+  "Goldberg090619_f400": {
+    "de": "Bayreuth und Umgebung vom Goldberg bei Goldkronach, Juni 2019.",
+    "en": "Bayreuth and the surrounding countryside from Goldberg near Goldkronach, June 2019."
+  },
+  "Fichtelgebirge270619": {
+    "de": "Blick von Nenntmannsreuth nördlich von Bayreuth ins Fichtelgebirge, Juni 2019.",
+    "en": "The Fichtel Mountains from Nenntmannsreuth, north of Bayreuth, June 2019."
+  },
+  "Fichtelgebirge010819": {
+    "de": "Blick von Nenntmannsreuth ins Fichtelgebirge am 1. August 2019.",
+    "en": "The Fichtel Mountains from Nenntmannsreuth on 1 August 2019."
+  },
+  "NenntmannsreuthJuli2020": {
+    "de": "Die Höhenzüge des Fichtelgebirges von Nenntmannsreuth aus, 31. Juli 2020.",
+    "en": "The ridges of the Fichtel Mountains from Nenntmannsreuth, 31 July 2020."
+  },
+  "Nenntmannsreuth011023": {
+    "de": "Blick von Nenntmannsreuth ins Fichtelgebirge am 1. Oktober 2023.",
+    "en": "The Fichtel Mountains from Nenntmannsreuth on 1 October 2023."
+  },
+  "Fichtelgebirge171123": {
+    "de": "Blick von Nenntmannsreuth ins Fichtelgebirge am 17. November 2023.",
+    "en": "The Fichtel Mountains from Nenntmannsreuth on 17 November 2023."
+  },
+  "Fichtelgebirge181025": {
+    "de": "Blick ins Fichtelgebirge. Die Aufnahme entstand am 18. Oktober 2025 bei Nenntmannsreuth.",
+    "en": "The Fichtel Mountains photographed near Nenntmannsreuth on 18 October 2025."
+  },
+  "Fichtelgebirge271224V2": {
+    "de": "Winteransicht des Fichtelgebirges bei Nenntmannsreuth, Januar 2025.",
+    "en": "Winter view of the Fichtel Mountains from Nenntmannsreuth, January 2025."
+  },
+  "UeberBadBerneck010819": {
+    "de": "Blick nach Westen vom Zottaschen oberhalb von Bad Berneck am 1. August 2019.",
+    "en": "Looking west from Zottaschen above Bad Berneck on 1 August 2019."
+  },
+  "Maintal_030722": {
+    "de": "Blick vom Zottaschen oberhalb von Bad Berneck im Juli 2022.",
+    "en": "View from Zottaschen above Bad Berneck in July 2022."
+  },
+  "Zottaschen191025V3": {
+    "de": "Blick vom Zottaschen oberhalb von Bad Berneck im Oktober 2025.",
+    "en": "View from Zottaschen above Bad Berneck in October 2025."
+  },
+  "Schneeberg050619_f135": {
+    "de": "360°-Panorama vom Gipfel des Schneebergs über das Fichtelgebirge, Juli 2019.",
+    "en": "A 360° panorama of the Fichtel Mountains from the summit of Schneeberg, July 2019."
+  },
+  "PresseckerKnockF200ProcessedV4": {
+    "de": "360°-Rundblick vom Aussichtsturm am Pressecker Knock über den Frankenwald und das Fichtelgebirge, August 2025.",
+    "en": "A 360° view of the Franconian Forest and the Fichtel Mountains from the observation tower on Pressecker Knock, August 2025."
+  },
+  "Tegelberg_dehazed": {
+    "de": "Blick vom Tegelberg auf den Forggensee im September 2019.",
+    "en": "Lake Forggensee from Tegelberg in September 2019."
+  },
+  "Olyberg_Sued_f200": {
+    "de": "Sonnenaufgang über dem Münchner Olympiapark im Oktober 2019. Die Einzelaufnahmen entstanden mit 200 mm Brennweite.",
+    "en": "Sunrise over Munich’s Olympic Park in October 2019, photographed at a focal length of 200 mm."
+  },
+  "OlympiabergNordwest": {
+    "de": "Nordwestlicher Blick über den Münchner Olympiapark im Oktober 2019.",
+    "en": "Northwest view across Munich’s Olympic Park in October 2019."
+  },
+  "Fischteichf135": {
+    "de": "Fischteich in Oberfranken, aufgenommen mit 135 mm Brennweite.",
+    "en": "A fish pond in Upper Franconia, photographed at 135 mm."
+  },
+  "Nenntmannsreuth_Hof360": {
+    "de": "360°-Rundblick im Hof in Nenntmannsreuth im Herbst 2019.",
+    "en": "A 360° courtyard view in Nenntmannsreuth in autumn 2019."
+  },
+  "Nenntmannsreuthf400": {
+    "de": "Herbstlandschaft bei Nenntmannsreuth, 2019. Der Bildausschnitt weicht von den übrigen Fernsichten der Serie ab.",
+    "en": "Autumn landscape near Nenntmannsreuth in 2019, with a different framing from the other distant views in this series."
+  },
+  "DiessenAussichtsturm_v2": {
+    "de": "Blick vom Aussichtsturm in Dießen über den Ammersee im November 2019.",
+    "en": "Lake Ammersee from the observation tower in Dießen in November 2019."
+  },
+  "Raisting360v4": {
+    "de": "Die Erdfunkstelle Raisting im November 2019.",
+    "en": "Raisting Earth Station in November 2019."
+  },
+  "Jaudesberg2021": {
+    "de": "Blick vom Jaudesberg auf den Ammersee, 2021.",
+    "en": "Lake Ammersee from Jaudesberg, 2021."
+  },
+  "Himmelkron050921": {
+    "de": "Blick ins Fichtelgebirge von einem Standort westlich von Himmelkron im September 2021.",
+    "en": "The Fichtel Mountains from a viewpoint west of Himmelkron in September 2021."
+  },
+  "Himmelkron170923": {
+    "de": "Blick ins Fichtelgebirge von einem Standort westlich von Himmelkron im September 2023.",
+    "en": "The Fichtel Mountains from a viewpoint west of Himmelkron in September 2023."
+  },
+  "Goessenreuth110824": {
+    "de": "Blick ins Weismaintal von einem Standort oberhalb von Gössenreuth im September 2024.",
+    "en": "The Weismain Valley from a viewpoint above Gössenreuth in September 2024."
+  },
+  "BindlacherBerg130821": {
+    "de": "Bayreuth vom Bindlacher Berg aus, August 2021.",
+    "en": "Bayreuth from Bindlacher Berg, August 2021."
+  },
+  "Bayreuth040923b": {
+    "de": "Bayreuth vom Bindlacher Berg aus, September 2023.",
+    "en": "Bayreuth from Bindlacher Berg, September 2023."
+  },
+  "BayreuthVomSophienberg190921": {
+    "de": "Blick vom Sophienberg auf Bayreuth im September 2021.",
+    "en": "Bayreuth from Sophienberg in September 2021."
+  },
+  "Massenhausen250921ProcessedPTGUI11": {
+    "de": "Blick auf München von einem Standort nördlich von Neufahrn im September 2021.",
+    "en": "Munich from a viewpoint north of Neufahrn in September 2021."
+  },
+  "TuerkenfeldOktober21_f200": {
+    "de": "Sonnenaufgang am Ammersee bei Türkenfeld im Oktober 2021.",
+    "en": "Sunrise over Lake Ammersee near Türkenfeld in October 2021."
+  },
+  "FroettmaningerBergBlickSued": {
+    "de": "Blick vom Fröttmaninger Berg nach Süden im November 2023.",
+    "en": "Southward view from Fröttmaninger Berg in November 2023."
+  },
+  "FroettmaningerBergBlickNord": {
+    "de": "Blick vom Fröttmaninger Berg in München nach Norden im November 2023.",
+    "en": "Northward view from Fröttmaninger Berg in Munich in November 2023."
+  },
+  "Bayreuth160422": {
+    "de": "Blick vom Eichelberg auf Bayreuth im April 2022.",
+    "en": "Bayreuth from Eichelberg in April 2022."
+  },
+  "Hochstaufenv20": {
+    "de": "Das Panorama vom Hochstaufen umfasst Salzburg, den Bayerischen Wald, den Chiemsee und München. Es entstand 2014 aus rund 2.500 Einzelbildern einer Panasonic FZ200.",
+    "en": "This view from Hochstaufen includes Salzburg, the Bavarian Forest, Lake Chiemsee and Munich. The panorama combines approximately 2,500 photographs taken with a Panasonic FZ200 in 2014."
+  },
+  "Hoernle070924": {
+    "de": "Vom Hörnle bei Bad Kohlgrub reicht der Blick über Murnau, Staffelsee und Starnberger See bis nach München und Augsburg. September 2024.",
+    "en": "The view from Hörnle near Bad Kohlgrub extends across Murnau, Lake Staffelsee and Lake Starnberg to Munich and Augsburg. September 2024."
+  },
+  "Alling290924": {
+    "de": "München von einem Standort oberhalb von Alling, Oktober 2024. Aus knapp 20 km Entfernung sind am Horizont der Olympiaturm, die Frauenkirche und einzelne Fahrgeschäfte des Oktoberfests erkennbar.",
+    "en": "The Munich skyline from above Alling in October 2024. The Olympic Tower, Frauenkirche and several Oktoberfest rides are visible from almost 20 km away."
+  },
+  "BambergVonDerGiechburg2018": {
+    "de": "Blick von der Giechburg nach Westen, 2018. In der Ferne ist Bamberg zu erkennen.",
+    "en": "Westward view from Giechburg Castle in 2018, with Bamberg in the distance."
+  },
+  "Giechburg061024": {
+    "de": "Blick von der Giechburg in Richtung Bamberg im Oktober 2024. Links im Bild liegt die Stadt im Nebel.",
+    "en": "View from Giechburg Castle towards Bamberg in October 2024. The city lies in fog on the left."
   }
 }

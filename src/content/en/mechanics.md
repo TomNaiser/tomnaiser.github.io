@@ -1,6 +1,6 @@
-## Mechanics: light, rigid and adjustable
+## Mechanical design and camera mounting
 
-A long lens reveals positioning errors and vibration. The head must carry the camera, position it repeatedly and settle before exposure. The photographs mainly document the build with a **Sony A7R II**; I now use a **Sony A7R V**. I develop mechanics, electronics and software together, using landscape photography as their practical test.
+Long lenses reveal small positioning errors and vibrations. The head must position the camera consistently and allow the assembly to settle before each exposure. Most photographs show the **Sony A7R II**. The current setup uses the **Sony A7R V**.
 
 <figure><img src="/images/articles/hardware/00.webp" alt="Motorized panorama head with camera and telephoto lens in the field" loading="lazy"/><figcaption>The head in use with an adjustable camera mount. Most older photographs show the A7R II, rather than today’s A7R V.</figcaption></figure>
 
@@ -14,15 +14,17 @@ The mechanical approach follows Phil Warner’s PanoDuino: two ServoCity gearbox
 
 ## Two axes with measured position feedback
 
+<div data-panorama-model></div>
+
 Both axes use **HiTec HS-785HB servos and ServoCity Top-Mount Servo Gearboxes with 5:1 reduction**. The motors are disconnected from their internal controllers and driven through external H-bridges. An Arduino PID loop uses absolute encoder measurements to approach the requested position.
 
-Each axis has a **14-bit AS5048B absolute encoder**, on a TSSOP-14 carrier with an I²C cable adapter. Sensor resolution is not a guarantee of mechanical accuracy: backlash, camera balance, wind and settling also affect the result. At each shutter release, measured yaw and pitch are recorded in **Papywizard XML** for initial arrangement in PTGui. These records do not verify that the camera saved a sharp photograph.
+Each axis has a **14-bit AS5048B absolute encoder**, on a TSSOP-14 carrier with an I²C cable adapter. Sensor resolution is not a guarantee of mechanical accuracy: backlash, camera balance, wind and settling also affect the result. At each shutter release, measured yaw and pitch are recorded in **Papywizard XML** as a fallback when Align to Grid cannot represent the capture pattern in PTGui. These records do not verify that the camera saved a sharp photograph.
 
 <figure><img src="/images/articles/hardware/06.webp" alt="Rear view showing the macro focusing rail and alignment block" loading="lazy"/><figcaption>Rear view of the adjustable rail and camera alignment.</figcaption></figure>
 
 ## Components and dimensions
 
-This original parts list describes the illustrated build. The Mega controller belongs to an older generation. The [electronics article](../electronics/) describes today’s **Arduino Nano R4** and the required PanoBoard changes.
+This original parts list describes the illustrated build. The Mega controller belongs to an older generation. The [electronics article](../electronics/) covers the tested PanoBoard V4 conversion for the **Arduino Nano R4** and the resulting V6 layout.
 
 | Assembly | Specification / quantity |
 | --- | --- |
@@ -50,7 +52,7 @@ This original parts list describes the illustrated build. The Mega controller be
 
 Panorama photography began for me in 2003. A 2008 RC-servo/C-Control platform captured at about four seconds per image but sometimes missed columns through mechanical instability. An Orion/Merlin mount was stable and Bluetooth-capable but heavy, with firmware limiting capture to roughly seven seconds per image. A direct-drive stepper needed substantial holding power and was coarse without microstepping. Weight led me back to light, fast geared servos. [Phil Warner’s PanoDuino](https://www.diyphotography.net/panoduino-is-the-most-awesomest-360-diy-pano-head-yes-arduino-is-involved/) inspired the mechanics.
 
-<div class="video-callout"><div><span class="eyebrow">DEVELOPMENT HISTORY / VIDEO</span><h3>My first pan/tilt panorama head</h3><p>This video shows my first pan/tilt panorama head with servo triggering.</p></div><a class="button primary" href="https://www.youtube.com/watch?v=dIgWIq7W5Yg" target="_blank" rel="noopener noreferrer">Watch the first panorama head on YouTube ↗</a></div>
+<div class="video-callout"><div><span class="eyebrow">DEVELOPMENT HISTORY / VIDEO</span><h3>My first pan/tilt panorama head</h3><p>This video shows my first pan/tilt panorama head with servo triggering.</p></div><a class="text-link" href="https://www.youtube.com/watch?v=dIgWIq7W5Yg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
 
 ### PanoDuino number 1
 

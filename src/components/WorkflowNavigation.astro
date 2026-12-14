@@ -1,0 +1,81 @@
+---
+const { lang, headings } = Astro.props;
+const labels = lang === 'de'
+  ? ['Aufbau', 'Kamera', 'Raster und Bildserie', 'RAW-Entwicklung', 'Stitching', 'Bildkontrolle', 'Veröffentlichung']
+  : ['Setup', 'Camera', 'Grid and capture', 'RAW processing', 'Stitching', 'Image review', 'Publishing'];
+const title = lang === 'de' ? 'Arbeitsschritte' : 'Workflow steps';
+---
+<nav class="workflow-index" aria-label={title}>
+  <span class="eyebrow">{title}</span>
+  <button type="button" aria-expanded="false" aria-controls="workflow-steps">
+    <span>{title}</span><span aria-hidden="true">⌄</span>
+  </button>
+  <ol id="workflow-steps">
+    {headings.map((heading, i) => <li>
+      <a href={`#${heading.slug}`} aria-current={i === 0 ? 'step' : undefined}>
+        <span>{String(i + 1).padStart(2, '0')}</span> {labels[i]}
+      </a>
+    </li>)}
+  </ol>
+</nav>
+<script>
+  const nav = document.querySelector<HTMLElement>('.workflow-index');
+  if (nav) {
+    const button = nav.querySelector('button')!;
+    const links = Array.from(nav.querySelectorAll('a'));
+    const steps = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
+    let active = -1;
+    function updateStep() {
+      let index = 0;
+      for (let i = 1; i < steps.length; i++) {
+        if (steps[i].getBoundingClientRect().top > 100) break;
+        index = i;
+      }
+      if (index === active) return;
+      links[active]?.removeAttribute('aria-current');
+      links[index].setAttribute('aria-current', 'step');
+      button.firstElementChild!.textContent = links[index].textContent!.trim().replace(/^(\d\d)\s*/, '$1 · ');
+      active = index;
+    }
+    const expand = (value: boolean) => button.setAttribute('aria-expanded', String(value));
+    button.addEventListener('click', () => expand(button.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', event => {
+      if ((event.target as Element).closest('a')) expand(false);
+    });
+    nav.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { expand(false); button.focus(); }
+    });
+    nav.addEventListener('focusout', event => {
+      if (!nav.contains(event.relatedTarget as Node)) expand(false);
+    });
+    nav.classList.add('interactive');
+    updateStep();
+    window.addEventListener('scroll', updateStep, { passive: true });
+    window.addEventListener('resize', updateStep);
+  }
+</script>
+<style>
+  :global(.workflow-overview) { border-block: 1px solid var(--line); }
+  :global(.workflow-overview > summary) { cursor:pointer; padding: 18px 0; font-size: 15px; }
+  .workflow-index { align-self: start; font-size: 14px; }
+  .interactive { position: sticky; top: 24px; z-index: 3; background: var(--bg); }
+  button { display: none; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  a { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+  a span { font: 13px var(--mono); }
+  a[aria-current], a:hover { color: var(--accent); border-color: currentColor; }
+  a[aria-current] { font-weight: 700; }
+  :global(.workflow-index ~ .prose [id]) { scroll-margin-top: 46px; }
+  :global(.workflow-index ~ .prose th:first-child) { width: 35%; }
+  :global(.workflow-index ~ .prose td) { vertical-align: top; }
+  :global(.workflow-index ~ .prose td:first-child) { color: var(--ink); font-weight: 600; hyphens: auto; }
+  :global(.workflow-index ~ .prose td code) { background: var(--surface-alt); color: var(--ink); }
+  @media(max-width: 880px), (max-height: 520px) {
+    .interactive { top: 0; }
+    .interactive .eyebrow { display: none; }
+    .interactive button { display: flex; width: 100%; justify-content: space-between; align-items: center; padding: 15px 0; background: var(--bg); border: 0; border-bottom: 1px solid var(--accent); color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+    button[aria-expanded="false"] + ol { display: none; }
+    button[aria-expanded="true"] span:last-child { transform: rotate(180deg); }
+    .interactive ol { position: absolute; width: 100%; background: var(--bg); max-height: 70vh; overflow-y: auto; }
+  }
+</style>

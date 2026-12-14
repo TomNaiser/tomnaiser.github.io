@@ -11,6 +11,7 @@ if (page.kind === 'panorama') {
   trail.push({label:parent.title[lang],page:{kind:'series',id:parent.id,page:Math.floor(index/9)+1}});
 }
 if (page.kind === 'project') trail.push({label:ui[lang].projects,page:{kind:'projects'}});
+if (page.id === 'workflow-archive') trail.push({label:ui[lang].workflow,page:{kind:'project',id:'workflow'}});
 if (['astronomy','landscapes','aerial'].includes(page.kind)) trail.push({label:ui[lang].photography,page:{kind:'photography'}});
 if (['science','interests'].includes(page.kind)) trail.push({label:ui[lang].about,page:{kind:'about'}});
 ---

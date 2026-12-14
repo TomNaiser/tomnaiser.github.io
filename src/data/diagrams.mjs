@@ -93,14 +93,16 @@ export const diagrams = {
       B --> C["Orion/Merlin und Schrittmotorversuche<br/>Stabilität, Gewicht und Strombedarf abwägen"]
       C --> D["PanoDuino Nummer 1<br/>Arduino Mega · Pololu Maestro · CHDK"]
       D --> E["Absolute Winkelgeber & PID<br/>Istpositionen auch fürs Stitching"]
-      E --> F["2019 · PanoBoard V4<br/>Elektronik auf eigener Platine"]
-      F --> G["Heutige Entwicklung<br/>PanoBoard V5 · Arduino Nano R4<br/>Android & Windows · aktuelle Kamera A7R V"]`,
+      E --> F["2019 · PanoBoard V4<br/>Klassischer Arduino Nano"]
+      F --> G["PanoBoard V4 · Arduino Nano R4<br/>Umbau erfolgreich getestet"]
+      G --> H["PanoBoard V6 · KiCad<br/>Gleiche Schaltung, neues Layout<br/>Praxistest steht aus"]`,
     en:`flowchart TB
       A["2003 · first digital camera<br/>handheld panoramas"] --> B["2008 · RC servos & C-Control<br/>automation, limited mechanical stability"]
       B --> C["Orion/Merlin and stepper experiments<br/>balance stability, weight and power"]
       C --> D["PanoDuino number 1<br/>Arduino Mega · Pololu Maestro · CHDK"]
       D --> E["Absolute encoders & PID<br/>measured positions also aid stitching"]
-      E --> F["2019 · PanoBoard V4<br/>electronics on a custom PCB"]
-      F --> G["Current development<br/>PanoBoard V5 · Arduino Nano R4<br/>Android & Windows · current camera A7R V"]`,
+      E --> F["2019 · PanoBoard V4<br/>Classic Arduino Nano"]
+      F --> G["PanoBoard V4 · Arduino Nano R4<br/>Conversion tested successfully"]
+      G --> H["PanoBoard V6 · KiCad<br/>Same circuit, new layout<br/>Board not yet tested"]`,
   },
 };

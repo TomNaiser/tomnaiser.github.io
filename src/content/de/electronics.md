@@ -1,18 +1,27 @@
-## PanoBoard: Elektronik mit Versionsgeschichte
+## PanoBoard V6 mit Arduino Nano R4
 
-<aside class="content-note"><strong>Stand 2026:</strong> Die aktuelle Entwicklung nutzt PanoBoard V5 mit einer Nano-R4-Umrüstung. Die V5-KiCad-Dateien enthalten diese Änderungen noch nicht; dafür gilt die separate Umrüstanleitung. V6 mit BLE ist eine Überlegung für später, kein fertiger Aufbau.</aside>
+<aside class="content-note"><strong>Stand der Erprobung</strong><br/>Die neue Schaltung wurde auf einem umgerüsteten PanoBoard V4 erfolgreich getestet. PanoBoard V6 ist schaltungstechnisch mit dieser gepatchten V4 gleichwertig. Der Praxistest der V6-Platine steht noch aus.</aside>
 
-Anfangs bestand die Steuerung aus einem Arduino Mega mit Motor-Shield, Spannungswandlern, Bluetooth-Modul, Auslöseschaltungen und vielen Einzelverbindungen. Das PanoBoard führte die Funktionen auf einer eigenen Platine zusammen. Die damalige Nano-Version integrierte H-Brücken, ein SparkFun BlueSMiRF Gold und die Auslösung für Sony A7R II beziehungsweise Panasonic FZ200.
+Das PanoBoard steuert die beiden Motoren des Panoramakopfs und löst die Kamera aus. Der Arduino Nano R4 liest die Winkelgeber für die Schwenk- und Neigeachse aus und regelt die Position der Kamera. Die Verbindung zur Android- oder Windows-Anwendung übernimmt das Bluetooth-Modul BlueSMiRF Gold.
 
-<figure><img src="/images/articles/hardware/12.webp" alt="PanoBoard V4 Schaltplan vom April 2019" loading="lazy"/><figcaption>PanoBoard V4, April 2019: historischer Eagle-Schaltplan. Zum Vergrößern das Bild öffnen; für einen Nachbau die revisionsbezogenen Quelldateien verwenden.</figcaption></figure>
-<figure><img src="/images/articles/hardware/13.webp" alt="Leiterplattenlayout des PanoBoard V4" loading="lazy"/><figcaption>Leiterplattenlayout der Version V4.</figcaption></figure>
-<figure><img src="/images/articles/hardware/14.webp" alt="PanoBoard V3 im Controllergehäuse mit Bluetooth-Modul und Spannungswandler" loading="lazy"/><figcaption>Ältere Version V3 im Gehäuse mit Nano, BlueSMiRF Gold und einem Wandler von 12 V auf 7,5 V.</figcaption></figure>
+[PanoBoard V6 – KiCad-Projekt auf GitHub öffnen ↗](https://github.com/TomNaiser/PanoBoard/tree/master/Panoboard6KiCAD)
 
-**Die Abbildungen zeigen ältere Revisionen V3 und V4.** Sie sind keine Bauvorlage für V5 mit Nano R4. Für den konkreten Aufbau sind die Quelldateien der verwendeten Revision und die [Nano-R4-Umrüstanleitung für V5](https://github.com/TomNaiser/PanoBoard/blob/master/PanoBoard5KiCad/Nano-R4-Patch.md) maßgeblich.
+## Schaltplan und Layout der V6
 
-## Warum Arduino Nano R4?
+Die ursprüngliche V4 war für den klassischen Arduino Nano mit ATmega328P ausgelegt. Für den Umstieg auf den Nano R4 wurde eine vorhandene V4 nachträglich angepasst. **V5 wurde übersprungen.** Bei der V6 sind die Änderungen direkt in Schaltplan und Platinenlayout eingearbeitet.
 
-**Entwicklungsstand 2026:** Die aktuelle Zielplattform verbindet **Arduino Nano R4**, AS5048B und PanoBoard mit der motorisierten Mechanik. Gegenüber dem früheren klassischen Arduino Nano bietet der Renesas-RA4M1-Controller vor allem mehr Rechenleistung und Speicher für Positionsregelung, Kommunikationspuffer, Kalibrierung und Protokollierung.
+<figure><img data-full-size="/images/articles/hardware/panoboard-v6-schematic.svg" src="/images/articles/hardware/panoboard-v6-schematic.webp" alt="Schaltplan des PanoBoard V6 mit Arduino Nano R4, L298, Bluetooth-Modul und Kameraauslösung" width="1560" height="1328" loading="lazy" decoding="async"/><figcaption>PanoBoard V6 in KiCad 10. Links sind der Nano R4 und die Kameraauslösung zu sehen, rechts der Motortreiber L298. Die Vektorgrafik lässt sich zum Lesen der Bauteilwerte vergrößern.</figcaption></figure>
+
+Die beiden AS5048B-Winkelgeber teilen sich den I²C-Bus. Im V6-Schaltplan sind für die Datenleitung SDA und die Taktleitung SCL die Pull-up-Widerstände R13 und R14 mit jeweils 4,7 kΩ an 5 V vorgesehen. Die beiden H-Brücken des L298 treiben die Motoren an. Optokoppler trennen die Fokus- und Auslösesignale der Kamera elektrisch von der Steuerung.
+
+<div class="article-photo-pair">
+<figure><img data-full-size="/images/articles/hardware/panoboard-v6-front.svg" src="/images/articles/hardware/panoboard-v6-front.webp" alt="PanoBoard V6 von vorn mit Nano-R4-Steckplatz und den Encoderanschlüssen X3 und X4" width="846" height="963" loading="lazy" decoding="async"/><figcaption>Vorderseite mit Kupferlage und Bestückungsdruck. Links unterhalb des Nano R4 liegen die Anschlüsse X3 und X4 für die Winkelgeber.</figcaption></figure>
+<figure><img data-full-size="/images/articles/hardware/panoboard-v6-back.svg" src="/images/articles/hardware/panoboard-v6-back.webp" alt="Rückseite der V6 mit Leiterbahnen, Massefläche und Aussparung am Bluetooth-Modul" width="846" height="963" loading="lazy" decoding="async"/><figcaption>Blick auf die Rückseite. Die Aussparung in der Massefläche liegt unter dem Bluetooth-Modul.</figcaption></figure>
+</div>
+
+## Vergleich der Mikrocontroller
+
+Beim klassischen Nano teilen sich die USB-Verbindung und das Bluetooth-Modul die serielle Schnittstelle. Beim Nano R4 sind USB und Hardware-UART getrennt. Damit lässt sich die Kommunikation mit der App über Bluetooth aufrechterhalten, während über USB Diagnosedaten ausgelesen werden.
 
 | Eigenschaft | Klassischer Arduino Nano | Arduino Nano R4 |
 | --- | --- | --- |
@@ -23,20 +32,17 @@ Anfangs bestand die Steuerung aus einem Arduino Mega mit Motor-Shield, Spannungs
 | Logikpegel | 5 V | 5 V |
 | USB und serielle Verbindung | USB-UART und serielle Schnittstelle teilen sich die Pins D0/D1 | USB-C und Hardware-UART sind getrennt |
 
-Die getrennten seriellen Schnittstellen erleichtern insbesondere den gleichzeitigen Umgang mit USB-Diagnose und Bluetooth. Mit mehr Speicher und Rechenleistung lassen sich Regelung und Kommunikation erweitern. Wie schnell eine Bildserie läuft, hängt aber auch davon ab, wie lange der Kopf bewegt wird, die Kamera ausschwingt und ein Foto speichert.
+Die technischen Daten stammen aus den Arduino-Unterlagen zum [klassischen Nano](https://docs.arduino.cc/hardware/nano/) und zum [Nano R4](https://docs.arduino.cc/hardware/nano-r4/). Die [Softwaredokumentation](../software/#geprüfter-stand-und-passende-anleitungen) nennt die getesteten Firmware- und App-Versionen sowie das verwendete Motorprofil.
 
-Der [geprüfte Software- und Motorprofilstand](../software/#geprüfter-stand-und-passende-anleitungen) ist auf der Softwareseite dokumentiert. Die aktuelle Pan-Korrektur verändert das im Controller gespeicherte Motorprofil und benötigt keine neue Platinenrevision. Dort findest du auch die Messergebnisse und die noch ausstehenden Praxistests.
+## Frühere Platinen mit klassischem Arduino Nano
 
-Der Arduino Nano R4 ist beim PanoBoard V5 **kein unveränderter Stecktausch**. Meine [Arduino-Nano-R4-Umrüstanleitung](https://github.com/TomNaiser/PanoBoard/blob/master/PanoBoard5KiCad/Nano-R4-Patch.md) beschreibt unter anderem fünf Widerstandsänderungen, die Pull-ups des Encoder-Busses, Versorgung und Firmware-Anpassungen. Die V5-KiCad-Dateien bilden weiterhin die ursprüngliche Bestückung ab. Für den Aufbau ist deshalb die Anleitung der tatsächlich verwendeten Revision maßgeblich.
+Beim ersten Aufbau waren Arduino Mega, Motor-Shield, Spannungswandler, Bluetooth-Modul und Kameraauslösung einzeln verdrahtet. Das PanoBoard fasste die Anschlüsse und Treiberschaltungen auf einer gemeinsamen Platine zusammen. Die folgenden Abbildungen zeigen den Stand vor der Umrüstung auf den Nano R4.
 
-Technische Eckdaten: [Arduino Nano R4](https://docs.arduino.cc/hardware/nano-r4/) und [klassischer Arduino Nano](https://docs.arduino.cc/hardware/nano/).
+<div class="article-photo-pair">
+<figure><img src="/images/articles/hardware/12.webp" alt="PanoBoard V4 Schaltplan vom April 2019" loading="lazy"/><figcaption>Ursprünglicher Schaltplan der V4 für den klassischen Arduino Nano, April 2019.</figcaption></figure>
+<figure><img src="/images/articles/hardware/13.webp" alt="Leiterplattenlayout des PanoBoard V4" loading="lazy"/><figcaption>Platinenlayout der V4 vor der Umrüstung auf den Nano R4.</figcaption></figure>
+</div>
 
-## Geplante nächste Schritte
+<figure><img src="/images/articles/hardware/14.webp" alt="PanoBoard V3 im Controllergehäuse mit Bluetooth-Modul und Spannungswandler" loading="lazy"/><figcaption>Ältere Version V3 im Gehäuse mit Nano, BlueSMiRF Gold und einem Wandler von 12 V auf 7,5 V.</figcaption></figure>
 
-Als Nächstes möchte ich die **KiCad-Dateien des PanoBoard V5 um die beschriebenen Änderungen ergänzen**. Damit würden Schaltung und Layout den gepatchten Aufbau direkt abbilden; derzeit gilt weiterhin die separate Umrüstanleitung.
-
-Eine mögliche spätere **Version V6** könnte eine Arduino-Nano-Variante mit **integriertem Bluetooth Low Energy (BLE)** verwenden. Das ist eine Überlegung, noch kein fertiger Aufbau. Der Wechsel zur **3,3-V-Logik** erfordert eine Überprüfung und gegebenenfalls Anpassung der Pegel, Pull-ups, Ein-/Ausgänge und Versorgungsanschlüsse. BLE ist außerdem kein direkter Ersatz für den bisherigen seriellen Bluetooth-Kanal: Firmware sowie Android- und Windows-Anbindung müssten dazu passen. Erst danach ließe sich beurteilen, welche Baugruppen tatsächlich unverändert weiterverwendet werden können.
-
-## Schaltpläne und Bestückungsdateien
-
-Die Bilder zeigen die dokumentierten Revisionen V3 und V4. Bestückung, Versorgung und Kameraschnittstelle richten sich nach der konkret gebauten Revision. Die gepflegten Dateien und die V5-/Nano-R4-Umrüstung findest du im [PanoBoard-Repository](https://github.com/TomNaiser/PanoBoard).
+Weitere Projektunterlagen finden sich im [PanoBoard-Repository](https://github.com/TomNaiser/PanoBoard).

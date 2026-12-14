@@ -1,12 +1,12 @@
-## Zuerst: Wo lohnt sich die Aufnahme?
+## Standortwahl und Zugang
 
-Eine großartige Aussicht ist der Ausgangspunkt. Für ein Gigapixelpanorama muss der Standort aber auch fotografisch und praktisch passen: Welche Landschaft möchte ich zeigen, welche Details könnten im Zoom interessant sein, und verdecken Bäume, Geländer oder andere Hindernisse Teile des geplanten Bildes? Ein Aussichtspunkt kann zum Anschauen hervorragend sein und trotzdem wenig Raum für den Aufbau bieten.
+Für ein Gigapixel-Panorama muss der gesamte geplante Schwenkbereich einsehbar sein. Bäume und Geländer im Vordergrund können einzelne Bildreihen verdecken. Neben der Sichtachse bestimmen die Stellfläche für das Stativ und der Bewegungsraum des Teleobjektivs die Wahl des Standorts.
 
-### Wie komme ich mit 10 kg und mehr Ausrüstung dorthin?
+### Transport von 10 kg und mehr Ausrüstung
 
-Kamera, Objektiv, Panoramakopf, Stativ, Akkus und weiteres Zubehör können zusammen **10 kg und mehr** wiegen. Die Standortwahl beginnt deshalb mit dem Zugang: Wie lang ist der Weg, wie viele Höhenmeter, Stufen oder Leitern liegen dazwischen, und lässt sich die Ausrüstung dort tatsächlich tragen? Ein auf der Karte kurzer Weg kann mit sperrigem Gepäck aufwendig werden.
+Kamera, Objektiv, Panoramakopf, Stativ, Akkus und Zubehör wiegen zusammen unter Umständen **10 kg und mehr**. Für die Transportplanung sind neben der Weglänge vor allem Höhenunterschiede, Treppen und Leitern relevant.
 
-Zu planen sind auch Anfahrt, der letzte Abschnitt zu Fuß und gegebenenfalls die Transportmöglichkeiten mit einer Bergbahn. Deren aktuelle Betriebszeiten und die Rückfahrt müssen zum vorgesehenen Aufnahmefenster passen. Weg- und Aufbauzeit mit der Last berücksichtigen, ebenso den Rückweg nach einer langen Serie. Ein vereinfachter Aufbau oder ein anderer Standort kann sinnvoller sein als eine Aussicht, die mit der benötigten Ausrüstung kaum praktikabel erreichbar ist.
+Bei einer Anfahrt mit der Bergbahn müssen der Fußweg, die Aufbauzeit und die vollständige Aufnahmeserie in das Zeitfenster bis zur letzten Talfahrt passen.
 
 ### Packliste für den geplanten Aufbau
 
@@ -15,9 +15,9 @@ Zu planen sind auch Anfahrt, der letzte Abschnitt zu Fuß und gegebenenfalls die
 - **Versorgen und steuern:** geladene Akkus für Kamera und Kopf, Ersatzakkus, Android-Gerät oder Windows-Rechner sowie die benötigten Kabel.
 - **Schützen:** passende Taschen und Regenschutz für Transport und Wetterwechsel.
 
-Vor dem Einpacken prüfe ich den vollständigen Aufbau mit dem vorgesehenen Aufnahmeplan. Die Liste ist eine Planungshilfe und muss zur jeweiligen Tour und Ausrüstung passen.
+Ein Probelauf mit der vorgesehenen Ausrüstung vor dem Transport deckt fehlende Adapter oder Kabel frühzeitig auf.
 
-### Wetter, Fernsicht und Licht: passt das Aufnahmefenster?
+### Wetter, Fernsicht und Lichtverlauf
 
 | Bedingung | Frage vor Ort beziehungsweise bei der Planung |
 | --- | --- |
@@ -28,19 +28,25 @@ Vor dem Einpacken prüfe ich den vollständigen Aufbau mit dem vorgesehenen Aufn
 | Luftunruhe | Flimmern oder verformen sich ferne Details im vergrößerten Livebild oder in Testaufnahmen? Klare Luft ist nicht automatisch ruhige Luft. |
 | Lichtverlauf | Bleiben Helligkeit und Schatten während der gesamten Serie ausreichend ähnlich, oder ändern sie sich in wenigen Minuten stark? |
 
-Die Bedingungen müssen für **die ganze Bildserie** passen, nicht nur für das erste schöne Testbild. Wolkenschatten und rasch wechselndes Licht erschweren ein gleichmäßiges Panorama; Wind und Luftunruhe können feine Details schon bei der Aufnahme begrenzen. [Nikon beschreibt Luftflimmern als mögliche Ursache unscharfer Teleaufnahmen.](https://onlinemanual.nikonimglib.com/faq/en/shooting_issues/images_not_sharp.html)
+Maßgeblich sind die Bedingungen über die **gesamte Aufnahmedauer**. Wandernde Wolkenschatten erschweren den Helligkeitsabgleich. Luftunruhe begrenzt vor allem bei langen Brennweiten die Detailauflösung.
 
-### Besucher und Platz: den Aussichtspunkt gemeinsam nutzen
+### Platzbedarf auf Aussichtsplattformen
 
-Auf einer kleinen Aussichtsplattform möchte ich nicht mit Stativ, Tasche und Kopf den ganzen Platz blockieren. Vor dem Aufbau prüfe ich daher, ob ausreichend Raum für Ausrüstung, Kamerabewegung und vorbeigehende Besucher bleibt. Durchgänge und den Zugang zur Aussicht freihalten; Taschen und Zubehör kompakt abstellen.
+Auf schmalen Plattformen müssen die Stativbeine und der Schwenkbereich des Objektivs außerhalb der Durchgänge liegen. Die Kameratasche und weiteres Zubehör benötigen eine zusätzliche Stellfläche.
 
-Viele Besucher können außerdem durch das Bild laufen oder den Aufbau stören. Eine ruhigere Tageszeit, ein kleinerer Aufbau, ein anderer Standplatz oder ein alternativer Aussichtspunkt kann besser passen. Masken in PTGui können später manche bewegten Objekte korrigieren. Sie ersetzen weder einen geeigneten Standort noch die Rücksicht auf andere Besucher.
+Bei hohem Besucheraufkommen kann ein anderer Standplatz oder ein früherer Aufnahmezeitpunkt sinnvoll sein. Bewegte Personen lassen sich in PTGui nur dann aus einer Überblendung ausnehmen, wenn eine Nachbaraufnahme den verdeckten Bereich zeigt.
 
 ## Aufnahmeart und Objektiv auswählen
 
 Ein **Landschafts-Gigapixelpanorama** zeigt einen gewählten Landschaftsausschnitt mit sehr hoher Detailauflösung. Dafür eignen sich lange Brennweiten von **100–400 mm**: Jedes Einzelbild erfasst einen kleinen Teil der Landschaft. Ein **hochauflösendes sphärisches Panorama** erfasst die Umgebung räumlich, bei vollständiger Kugel mit 360° rundum sowie Zenit und Nadir. Dafür verwende ich eher Brennweiten von **28–100 mm**. Es kann ebenfalls Gigapixelauflösung erreichen. Bildabdeckung und Pixelzahl beschreiben unterschiedliche Eigenschaften.
 
+<figure><img src="/images/articles/workflow/telephoto-de.webp" alt="Ein Fotograf trägt die Teleausrüstung zum Gipfel. Neben der Gesamtansicht ist der Kirchturm am anderen Seeufer vergrößert zu sehen." width="2040" height="960" loading="lazy" decoding="async"/><figcaption>Das Raster zeigt, wie viele kleine Bildausschnitte den weiten Blick abdecken. Im Panorama bleibt selbst die Turmspitze am anderen Seeufer erkennbar. <span class="illustration-credit">KI-generierte Bildmotive</span></figcaption></figure>
+
 Die Objektivwahl folgt dem Ziel: Bei gleicher Kamera bringt eine längere Brennweite einen kleineren Bildwinkel und mehr Abbildungsmaßstab für ferne Details, aber auch mehr Bilder für dieselbe Abdeckung und eine längere Aufnahmezeit. Für eine sphärische Aufnahme sind zusätzlich Nahbereich, Schärfentiefe und der Bewegungsraum von Kamera und Objektiv wichtig. Ein Fisheye erlaubt wenige Aufnahmen, ist aber keine Voraussetzung für eine Kugelaufnahme. Randschärfe und Vignettierung bei der vorgesehenen Blende gehören ebenfalls in die Auswahl. Die Brennweite eines Zoomobjektivs bleibt während der Serie unverändert.
+
+### Aufnahmegeometrie für die spätere Ausrichtung
+
+Für die Ausrichtung mit **„Align to Grid“ in PTGui** empfiehlt sich nach Möglichkeit ein orthogonales Raster. Dazu die Schwenkpositionen über alle Zeilen und die Neigepositionen über alle Spalten hinweg beibehalten. Bei sphärischen Aufnahmen mit unterschiedlich vielen Bildern je Band kann der Import der aufgezeichneten Kamerawinkel sinnvoller sein. Die [Aufnahmeplanung im Workflow](../workflow/#03--raster-planen-und-die-bildserie-aufnehmen) beschreibt die Wahl der Schrittweiten und die Prüfung der Überlappung.
 
 ## Kameracheck
 

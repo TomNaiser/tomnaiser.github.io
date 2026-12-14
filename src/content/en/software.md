@@ -1,18 +1,22 @@
 ## From capture plan to image grid
 
-A gigapixel panorama consists of hundreds, sometimes thousands of photographs. With PanoramaControl, I choose the area to capture and how much the images should overlap. The motorised head moves the camera to each position and releases the shutter. The recorded camera angles help arrange the photographs in PTGui later.
+PanoramaControl calculates camera positions from the camera and lens profile, coverage and overlap. Wherever possible, a regular orthogonal grid allows initial alignment with Align to Grid in PTGui.
 
 - **Plan:** choose a camera/lens profile and check the grid or spherical bands in the preview.
 - **Capture:** monitor progress and warning points, pause or repeat a column.
 - **Continue:** resume an interrupted sequence and export camera positions for PTGui.
 
-I can control the head over Bluetooth from Android or Windows, with **one device connected at a time**. Sending a plan does not start taking photographs. Capture begins when I press Start. The firmware in the head handles movement, waits for the camera to settle and triggers the shutter. My [workflow](../workflow/) follows the process through to the finished panorama.
+The controller accepts **one Bluetooth connection at a time**, from either Android or Windows. After the plan has been transferred, Start initiates capture. The firmware handles movement, settling and shutter release. The [workflow](../workflow/) describes subsequent image processing.
 
 ## Android and Windows in practice
+
+### PanoramaControl for Android
 
 **Android** is intended for use in the field: choose a camera profile, set the capture area and follow progress. The interface is available in German and English. Blue and red mark the beginning and end of the sequence. The A7R II / 400 mm profile shown is an example. Planning also accounts for the head’s movement limits when using spherical bands.
 
 <figure id="android-app-screenshot"><img src="/images/articles/software/android-app.png" alt="PanoramaControl Android app in the Plan view, showing the capture grid, start and end points and camera profile" loading="lazy"/><figcaption>Android planning view, shown without a connection to the head. Click the image for a larger view.</figcaption></figure>
+
+### PanoramaControl for Windows
 
 **Windows** gives the preview and camera settings more room on a notebook or Surface. Alongside grid and spherical capture, I can move to individual positions, repeat columns and plan timelapses. Both apps save capture histories and can use them to prepare the remaining photographs after an interruption. Their controls and some export options differ.
 
@@ -24,7 +28,7 @@ The apps record captures in a SQLite database on the device being used. At the s
 
 XML and CSV exports can bring together several linked parts of a panorama. Archives stay on the device where they were created; Android and Windows do not synchronise them automatically.
 
-**The photographs stay on the camera.** Images and position records come together during stitching. If I have repeated a column, I need to match the additional photographs correctly. I describe this next step in the [PTGui workflow section](../workflow/#05--align-and-stitch-in-ptgui).
+**Image files remain on the camera.** After a column has been repeated, check the file order before import. The [PTGui workflow section](../workflow/#05--align-and-stitch-in-ptgui) covers grid alignment, recorded positions and manual placement.
 
 ## Example: continue an interrupted sequence
 
@@ -61,8 +65,4 @@ The corresponding sources are kept in the [tagged GitHub reference](https://gith
 - **Operation:** [Short English manual](https://github.com/TomNaiser/PanoramaSoftware/blob/main/docs/en/manual.md) and [detailed German handbook](https://github.com/TomNaiser/PanoramaSoftware/blob/main/docs/README.md).
 - **Functions and tests:** [Feature matrix](https://github.com/TomNaiser/PanoramaSoftware/blob/main/docs/08-funktionsstand.md) and [test report](https://github.com/TomNaiser/PanoramaSoftware/blob/main/docs/validation/2026-10-27-pan-positioning.md).
 - **Apps and source:** [Android](https://github.com/TomNaiser/PanoramaSoftware/tree/main/PanoramaAndroid), [Windows](https://github.com/TomNaiser/PanoramaControl) and [firmware](https://github.com/TomNaiser/PanoDuinoControl).
-- **Build and processing:** [PanoBoard electronics](../electronics/) and [my stitching tools](../workflow/#05--align-and-stitch-in-ptgui).
-
-## Earlier Windows interface
-
-<figure><img src="/images/articles/hardware/15.webp" alt="Historical PanoramaControl Windows interface with capture grid" loading="lazy"/><figcaption>An earlier version: camera settings and the capture grid were already at the heart of the interface.</figcaption></figure>
+- **Build and processing:** [PanoBoard electronics](../electronics/) and [stitching in PTGui](../workflow/#05--align-and-stitch-in-ptgui).
